@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import fotodiri from "../assets/fotodiri.jpg";
 import { useLang } from "../i18n/LanguageContext";
 import BatikMotif from "../components/BatikMotif";
+import Reveal from "../components/Reveal";
 
 const CV_PATH = "/CV Rafly Fadriansyah Ramadhani.pdf";
 
@@ -17,11 +18,13 @@ function Section({ index, label, children }) {
   return (
     <section>
       <div className="mx-auto w-full max-w-[54rem] px-6">
-        <BatikMotif
-          id={`batik-rule-${index}`}
-          variant="divider"
-          className="h-[64px] w-full opacity-[0.55] dark:opacity-[0.6]"
-        />
+        <Reveal className="h-[64px] w-full">
+          <BatikMotif
+            id={`batik-rule-${index}`}
+            variant="divider"
+            className="h-full w-full opacity-[0.55] dark:opacity-[0.6]"
+          />
+        </Reveal>
       </div>
       <div className="mx-auto grid w-full max-w-[54rem] gap-6 px-6 pb-14 pt-10 md:grid-cols-[130px_1fr] md:gap-10 md:pb-20 md:pt-14">
         <div className="flex items-baseline gap-3 md:block md:pt-1">

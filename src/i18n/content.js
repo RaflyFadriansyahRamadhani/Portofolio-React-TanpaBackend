@@ -123,6 +123,11 @@ export const content = {
     ],
     certifications: [
       {
+        name: "Aptitude Test",
+        detail: "Universitas Gunadarma · Jun 2026",
+        file: "/certifications/aptitude-test.pdf",
+      },
+      {
         name: "Application Implementation and Development",
         detail: "Universitas Gunadarma · Jun 2026",
         file: "/certifications/application-implementation-and-development.pdf",
@@ -148,6 +153,11 @@ export const content = {
         file: "/certifications/sql-server-for-beginner.pdf",
       },
       {
+        name: "JavaScript Programming Language Fundamental",
+        detail: "Universitas Gunadarma · Feb 2024",
+        file: "/certifications/javascript-programming-language-fundamental.pdf",
+      },
+      {
         name: "Oracle for Beginner",
         detail: "Universitas Gunadarma · Feb 2024",
         file: "/certifications/oracle-for-beginner.pdf",
@@ -156,6 +166,11 @@ export const content = {
         name: "FUNDAMENTAL ERP",
         detail: "Universitas Gunadarma · Agt 2023",
         file: "/certifications/fundamental-erp.pdf",
+      },
+      {
+        name: "FUNDAMENTAL DBMS",
+        detail: "Universitas Gunadarma · Feb 2023",
+        file: "/certifications/fundamental-dbms.pdf",
       },
     ],
     projectList: [
@@ -676,6 +691,11 @@ export const content = {
     ],
     certifications: [
       {
+        name: "Aptitude Test",
+        detail: "Gunadarma University · Jun 2026",
+        file: "/certifications/aptitude-test.pdf",
+      },
+      {
         name: "Application Implementation and Development",
         detail: "Gunadarma University · Jun 2026",
         file: "/certifications/application-implementation-and-development.pdf",
@@ -701,6 +721,11 @@ export const content = {
         file: "/certifications/sql-server-for-beginner.pdf",
       },
       {
+        name: "JavaScript Programming Language Fundamental",
+        detail: "Gunadarma University · Feb 2024",
+        file: "/certifications/javascript-programming-language-fundamental.pdf",
+      },
+      {
         name: "Oracle for Beginner",
         detail: "Gunadarma University · Feb 2024",
         file: "/certifications/oracle-for-beginner.pdf",
@@ -709,6 +734,11 @@ export const content = {
         name: "FUNDAMENTAL ERP",
         detail: "Gunadarma University · Aug 2023",
         file: "/certifications/fundamental-erp.pdf",
+      },
+      {
+        name: "FUNDAMENTAL DBMS",
+        detail: "Gunadarma University · Feb 2023",
+        file: "/certifications/fundamental-dbms.pdf",
       },
     ],
     projectList: [
