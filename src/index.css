@@ -121,6 +121,27 @@ body {
   }
 }
 
+/*
+  Pita motif bergeser ke kiri tanpa henti. Satu putaran = tepat satu blok ubin
+  (12 × 216px), jadi ujung dan pangkalnya bertemu tanpa sambungan kelihatan.
+  Lebar satu putaran datang dari komponen lewat --batik-putaran. Kecepatannya
+  sama dengan versi lama: 2592px / 240s = 10,8px per detik.
+*/
+@keyframes batik-geser {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-1 * var(--batik-putaran, 2592px)));
+  }
+}
+
+.batik-geser {
+  animation: batik-geser 240s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -146,15 +146,16 @@ function Cloud({
   );
 }
 
-// Motif bisa digeser ke kiri terus-menerus. Satu putaran digeser tepat satu
-// lebar ubin pola, jadi sambungannya tidak kelihatan dan loop-nya mulus.
+// Pita motif bisa digeser ke kiri terus-menerus. Ubinnya disusun dua kali
+// selebar satu putaran, lalu jalurnya digeser tepat satu putaran oleh CSS,
+// jadi ujung dan pangkalnya bertemu tanpa sambungan kelihatan.
+//
+// Digeser lewat CSS transform, bukan SMIL <animateTransform> pada
+// patternTransform: Safari (termasuk semua browser di iPhone) tidak
+// memutar animasi patternTransform, jadi pitanya diam di sana.
 const LEBAR_UBIN_STRIP = 216;
-const DURASI_GESER = "20s";
-
-function kurangiGerak() {
-  if (typeof window === "undefined" || !window.matchMedia) return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const UBIN_PER_PUTARAN = 12;
+const PUTARAN_PIKSEL = LEBAR_UBIN_STRIP * UBIN_PER_PUTARAN;
 
 export default function BatikMotif({
   id,
@@ -188,29 +189,22 @@ export default function BatikMotif({
 
   // The stronger border strips: one row of full clouds, gold rim included.
   if (variant === "strip" || variant === "stripFoot") {
+    const ubin = Array.from({ length: UBIN_PER_PUTARAN * 2 }, (_, i) => i);
     return (
       <svg aria-hidden="true" className={className} style={style}>
-        <defs>
-          <pattern id={base} width={LEBAR_UBIN_STRIP} height="92" patternUnits="userSpaceOnUse">
-            {drift && !kurangiGerak() && (
-              <animateTransform
-                attributeName="patternTransform"
-                type="translate"
-                from="0 0"
-                to={`-${LEBAR_UBIN_STRIP} 0`}
-                dur={DURASI_GESER}
-                repeatCount="indefinite"
-              />
-            )}
-            <g transform="translate(8 4) scale(0.88)">
-              <Cloud clipId={cid(0)} />
+        <g
+          className={drift ? "batik-geser" : undefined}
+          style={drift ? { "--batik-putaran": `${PUTARAN_PIKSEL}px` } : undefined}
+        >
+          {ubin.map((i) => (
+            <g
+              key={i}
+              transform={`translate(${i * LEBAR_UBIN_STRIP + 8} 4) scale(0.88)`}
+            >
+              <Cloud clipId={cid(i)} d={i % 2 ? CLOUD_M : CLOUD} />
             </g>
-            <g transform="translate(216 4) scale(0.88)">
-              <Cloud clipId={cid(1)} d={CLOUD_M} />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${base})`} />
+          ))}
+        </g>
       </svg>
     );
   }
