@@ -28,6 +28,16 @@ export const content = {
       contact: "Hubungi saya",
       cv: "Download CV",
     },
+    idCard: {
+      issuer: "Universitas Gunadarma",
+      issued: "Jakarta · 2026",
+      holder: "Rafly Fadriansyah Ramadhani",
+      fields: [
+        { label: "Program Studi", value: "Sistem Informasi" },
+        { label: "Masa Studi", value: "2022 — 2026" },
+        { label: "Gelar", value: "S.Kom · IPK 3,73" },
+      ],
+    },
     facts: [
       { label: "Lokasi", value: "Jakarta, Indonesia" },
       { label: "Ketersediaan", value: "Terbuka untuk peran penuh waktu" },
@@ -745,6 +755,16 @@ export const content = {
       specialties: "Helpdesk · Hardware & Software Troubleshooting · IT Inventory",
       contact: "Get in touch",
       cv: "Download CV",
+    },
+    idCard: {
+      issuer: "Gunadarma University",
+      issued: "Jakarta · 2026",
+      holder: "Rafly Fadriansyah Ramadhani",
+      fields: [
+        { label: "Programme", value: "Information Systems" },
+        { label: "Years", value: "2022 — 2026" },
+        { label: "Degree", value: "S.Kom · GPA 3.73" },
+      ],
     },
     facts: [
       { label: "Location", value: "Jakarta, Indonesia" },

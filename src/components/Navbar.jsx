@@ -24,7 +24,7 @@ export default function AppNavbar() {
           <img
             src={circlelogo}
             alt=""
-            className="h-7 w-7 shrink-0 transition-opacity duration-200 ease-out group-hover:opacity-80 dark:invert"
+            className="h-8 w-8 shrink-0 transition-opacity duration-200 ease-out group-hover:opacity-80"
           />
           <span className="hidden text-[13px] font-medium tracking-tight text-ink sm:inline">
             Rafly Fadriansyah

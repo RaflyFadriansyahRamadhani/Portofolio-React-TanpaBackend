@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import fotodiri from "../assets/fotodiri.jpg";
+import IdCard from "../components/IdCard";
 import { useLang } from "../i18n/LanguageContext";
 import BatikMotif from "../components/BatikMotif";
 import Reveal from "../components/Reveal";
@@ -121,16 +121,12 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="order-first flex items-center gap-4 sm:gap-5 md:order-none md:block">
-              <img
-                src={fotodiri}
-                alt="Rafly Fadriansyah Ramadhani"
-                className="aspect-[4/5] w-[120px] shrink-0 rounded-xl border border-line object-cover object-[center_18%] sm:w-[132px] md:w-full"
-              />
-              <p className={`flex items-center gap-3 md:hidden ${metaClass}`}>
+            <div className="order-first md:order-none">
+              <p className={`mb-3 flex items-center gap-3 md:hidden ${metaClass}`}>
                 <span className="h-px w-6 shrink-0 bg-accent sm:w-8" aria-hidden="true" />
                 {t.hero.kicker}
               </p>
+              <IdCard card={t.idCard} />
             </div>
           </div>
         </div>
