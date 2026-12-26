@@ -1,9 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/circlelogo.png" />
+    <link rel="icon" type="image/png" href="/circlelogo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portofolio Rafly Fadriansyah Ramadhani - IT Support, IT Asset Management, Fresh Graduate S.Kom."
+    />
+    <meta name="theme-color" content="#100F0E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          // Dark is the site's own theme: it is what a first visit lands on.
+          // Light stays reachable through the toggle, and an explicit choice
+          // is remembered.
+          var requested = new URLSearchParams(window.location.search).get("theme");
+          var stored = localStorage.getItem("theme");
+          var dark = requested ? requested !== "light" : stored !== "light";
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (error) {}
+      })();
+    </script>
     <title>Rafly Fadriansyah Ramadhani</title>
   </head>
   <body>
