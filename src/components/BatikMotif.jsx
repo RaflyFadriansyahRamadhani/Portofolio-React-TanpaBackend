@@ -146,11 +146,22 @@ function Cloud({
   );
 }
 
+// Motif bisa digeser ke kiri terus-menerus. Satu putaran digeser tepat satu
+// lebar ubin pola, jadi sambungannya tidak kelihatan dan loop-nya mulus.
+const LEBAR_UBIN_STRIP = 216;
+const DURASI_GESER = "20s";
+
+function kurangiGerak() {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export default function BatikMotif({
   id,
   variant = "band",
   className = "",
   style,
+  drift = false,
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const base = id || `batik-${variant}`;
@@ -180,7 +191,17 @@ export default function BatikMotif({
     return (
       <svg aria-hidden="true" className={className} style={style}>
         <defs>
-          <pattern id={base} width="216" height="92" patternUnits="userSpaceOnUse">
+          <pattern id={base} width={LEBAR_UBIN_STRIP} height="92" patternUnits="userSpaceOnUse">
+            {drift && !kurangiGerak() && (
+              <animateTransform
+                attributeName="patternTransform"
+                type="translate"
+                from="0 0"
+                to={`-${LEBAR_UBIN_STRIP} 0`}
+                dur={DURASI_GESER}
+                repeatCount="indefinite"
+              />
+            )}
             <g transform="translate(8 4) scale(0.88)">
               <Cloud clipId={cid(0)} />
             </g>

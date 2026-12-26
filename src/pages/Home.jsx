@@ -141,6 +141,7 @@ export default function Home() {
         <BatikMotif
           id="batik-hero-band"
           variant="strip"
+          drift
           className="h-full w-full opacity-[0.45] dark:opacity-[0.5]"
         />
       </div>

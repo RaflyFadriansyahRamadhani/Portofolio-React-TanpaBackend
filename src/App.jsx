@@ -44,6 +44,7 @@ function App() {
           <BatikMotif
             id="batik-band"
             variant="stripFoot"
+            drift
             className="h-full w-full opacity-[0.45] dark:opacity-[0.5]"
           />
         </div>
