@@ -35,7 +35,7 @@ export const content = {
       fields: [
         { label: "Program Studi", value: "Sistem Informasi" },
         { label: "Masa Studi", value: "2022 — 2026" },
-        { label: "Gelar", value: "S.Kom · IPK 3,73" },
+        { label: "Gelar", value: "S.Kom" },
       ],
     },
     facts: [
@@ -763,7 +763,7 @@ export const content = {
       fields: [
         { label: "Programme", value: "Information Systems" },
         { label: "Years", value: "2022 — 2026" },
-        { label: "Degree", value: "S.Kom · GPA 3.73" },
+        { label: "Degree", value: "S.Kom" },
       ],
     },
     facts: [
