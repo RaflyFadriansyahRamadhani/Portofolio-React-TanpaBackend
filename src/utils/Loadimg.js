@@ -5,6 +5,7 @@
     export const Ho = import.meta.glob('../assets/img/Ho/*.{png,jpg,jpeg,svg}', { eager: true, as: 'url' });
     export const Tokobunga = import.meta.glob('../assets/img/Tokobunga/*.{png,jpg,jpeg,svg}', { eager: true, as: 'url' });
     export const Zis = import.meta.glob('../assets/img/Zis/*.{png,jpg,jpeg,svg}', { eager: true, as: 'url' });
+    export const Londry = import.meta.glob('../assets/img/Londry/*.{png,jpg,jpeg,svg}', { eager: true, as: 'url' });
 
 
     // Format object supaya key = nama file tanpa ekstensi
@@ -22,4 +23,5 @@
     export const formattedHo = formatImages(Ho);
     export const formattedTokobunga = formatImages(Tokobunga);
     export const formattedZis = formatImages(Zis);
+    export const formattedLondry = formatImages(Londry);
 

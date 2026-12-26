@@ -127,6 +127,7 @@ export const content = {
       { name: "Fundamental DBMS" },
     ],
     projectList: [
+      { key: "londry", to: "/portofolio/londry" },
       { key: "tokobunga", to: "/portofolio/tokobunga" },
       { key: "homeevent", to: "/portofolio/homeevent" },
       { key: "zakatinfak", to: "/portofolio/zakatinfak" },
@@ -138,6 +139,101 @@ export const content = {
       index: "Karya terpilih",
     },
     projects: {
+      londry: {
+        name: "Londry Janjiw",
+        year: "2026",
+        type: "Proyek Pribadi · Aplikasi Web",
+        tags: "Web Development · UI/UX",
+        overview:
+          "Aplikasi manajemen laundry: mencatat pesanan masuk, mengubah status cucian, dan membiarkan pelanggan melacak pesanannya sendiri.",
+        role: "Developer",
+        platform: "Web Application",
+        tools: "Next.js, TypeScript, Tailwind CSS, Firebase",
+        prototype: "https://github.com/RaflyFadriansyahRamadhani/Londry-Janjiw",
+        prototypeLabel: "Repositori GitHub",
+        linkLabel: "Lihat repositori",
+        intro:
+          "Aplikasi web untuk usaha laundry kiloan dan satuan. Pesanan dicatat lewat form, tersimpan di Cloud Firestore, dan statusnya bergerak dari Proses ke Selesai. Pelanggan bisa mengecek status cucian sendiri lewat ID pesanan atau nomor telepon, tanpa perlu membuat akun.",
+        sections: [
+          {
+            title: "Latar Belakang",
+            kind: "text",
+            text: "Usaha laundry harian biasanya mencatat pesanan di buku: nama pelanggan, jenis layanan, tanggal masuk, dan harga. Catatan seperti ini mudah hilang dan sulit dicek ulang saat pelanggan bertanya. Londry Janjiw dibuat sebagai versi digital dari buku itu, sekaligus tempat pelanggan melihat status cuciannya sendiri.",
+          },
+          {
+            title: "Masalah",
+            kind: "list",
+            items: [
+              "Pesanan tercatat di buku, rawan hilang atau tidak terbaca",
+              "Pelanggan harus datang atau menelepon untuk menanyakan status cucian",
+              "Pemilik tidak punya ringkasan pendapatan yang cepat dilihat",
+              "Status pesanan tidak seragam antar karyawan",
+            ],
+          },
+          {
+            title: "Solusi",
+            kind: "text",
+            text: "Aplikasi dengan dua sisi: halaman publik untuk pelanggan dan dashboard untuk pengelola. Pesanan masuk lewat form dan langsung masuk daftar, statusnya diubah satu klik, dan ringkasan pesanan serta pendapatan tampil di dashboard. Pelanggan melacak pesanan lewat halaman Lacak Pesanan.",
+          },
+          {
+            title: "Fitur Utama",
+            kind: "features",
+            items: [
+              {
+                title: "Form pesanan",
+                desc: "Nama, nomor telepon, jenis layanan, dan harga dicatat dalam satu form; tanggal masuk terisi otomatis.",
+              },
+              {
+                title: "Dashboard pesanan",
+                desc: "Jumlah pesanan, yang sudah selesai, yang masih diproses, dan total pendapatan dalam empat kartu ringkas.",
+              },
+              {
+                title: "Ubah status dan hapus",
+                desc: "Pesanan ditandai Selesai dengan satu klik dan tanggal keluar terisi otomatis; pesanan yang salah bisa dihapus.",
+              },
+              {
+                title: "Lacak pesanan",
+                desc: "Pencarian berdasarkan ID pesanan atau nomor telepon, tanpa akun dan tanpa login.",
+              },
+              {
+                title: "Login admin",
+                desc: "Halaman admin dan dashboard terlindungi Firebase Authentication; tanpa sesi, dashboard tidak bisa dibuka.",
+              },
+              {
+                title: "Tema terang dan gelap",
+                desc: "Pilihan tema tersimpan di browser, dan dashboard tetap terbaca di kedua tema.",
+              },
+            ],
+          },
+          {
+            title: "Catatan Teknis",
+            kind: "pairs",
+            items: [
+              {
+                label: "Stack",
+                text: "Next.js App Router, TypeScript, dan Tailwind CSS untuk antarmuka.",
+              },
+              {
+                label: "Data",
+                text: "Cloud Firestore untuk pesanan, dengan satu modul Firebase yang membaca konfigurasi dari environment variable.",
+              },
+              {
+                label: "Autentikasi",
+                text: "Firebase Authentication untuk login admin. Mode demo memakai satu akun contoh yang kredensialnya ditampilkan di halaman login.",
+              },
+              {
+                label: "Kualitas kode",
+                text: "Build produksi dan pemeriksaan TypeScript bersih; dependensi dipangkas dan file yang tidak terpakai dihapus.",
+              },
+            ],
+          },
+          {
+            title: "Status",
+            kind: "text",
+            text: "Repositori berisi versi demo yang bisa dijalankan tanpa database. Daftar harga di dalamnya masih data contoh, bukan tarif resmi, dan mode demo tidak menulis apa pun ke Firestore.",
+          },
+        ],
+      },
       homeevent: {
         name: "Home Event",
         year: "2024",
@@ -552,6 +648,7 @@ export const content = {
       { name: "Fundamental DBMS" },
     ],
     projectList: [
+      { key: "londry", to: "/portofolio/londry" },
       { key: "tokobunga", to: "/portofolio/tokobunga" },
       { key: "homeevent", to: "/portofolio/homeevent" },
       { key: "zakatinfak", to: "/portofolio/zakatinfak" },
@@ -563,6 +660,101 @@ export const content = {
       index: "Selected work",
     },
     projects: {
+      londry: {
+        name: "Londry Janjiw",
+        year: "2026",
+        type: "Personal Project · Web Application",
+        tags: "Web Development · UI/UX",
+        overview:
+          "Laundry management app: records incoming orders, moves each order through its status, and lets customers track their own order.",
+        role: "Developer",
+        platform: "Web Application",
+        tools: "Next.js, TypeScript, Tailwind CSS, Firebase",
+        prototype: "https://github.com/RaflyFadriansyahRamadhani/Londry-Janjiw",
+        prototypeLabel: "GitHub repository",
+        linkLabel: "View repository",
+        intro:
+          "A web app for a laundry business. Orders are recorded in a form, stored in Cloud Firestore, and move from In Progress to Done. Customers can check their own order with an order ID or phone number, without an account.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "A daily laundry business usually records orders in a notebook: customer name, service type, drop-off date, and price. Those notes get lost and are hard to check when a customer asks. Londry Janjiw is the digital version of that notebook, and a place where customers can see their own order status.",
+          },
+          {
+            title: "Problem",
+            kind: "list",
+            items: [
+              "Orders live in a notebook and are easy to lose or misread",
+              "Customers have to visit or call to ask about their laundry",
+              "The owner has no quick summary of daily revenue",
+              "Order status is not consistent between staff",
+            ],
+          },
+          {
+            title: "Solution",
+            kind: "text",
+            text: "One app with two sides: a public page for customers and a dashboard for staff. Orders come in through a form and land straight in the list, status changes with one click, and the dashboard shows order and revenue summaries. Customers track their order on the tracking page.",
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Order form",
+                desc: "Name, phone number, service type, and price in one form; the drop-off date fills itself in.",
+              },
+              {
+                title: "Order dashboard",
+                desc: "Total orders, completed, in progress, and revenue across four compact cards.",
+              },
+              {
+                title: "Status and delete",
+                desc: "One click marks an order Done and fills the pick-up date; a wrong order can be removed.",
+              },
+              {
+                title: "Order tracking",
+                desc: "Search by order ID or phone number, with no account and no login.",
+              },
+              {
+                title: "Admin login",
+                desc: "The admin page and dashboard sit behind Firebase Authentication; without a session the dashboard will not open.",
+              },
+              {
+                title: "Light and dark theme",
+                desc: "The theme choice is remembered in the browser, and the dashboard stays legible in both.",
+              },
+            ],
+          },
+          {
+            title: "Technical Notes",
+            kind: "pairs",
+            items: [
+              {
+                label: "Stack",
+                text: "Next.js App Router, TypeScript, and Tailwind CSS for the interface.",
+              },
+              {
+                label: "Data",
+                text: "Cloud Firestore for orders, with a single Firebase module that reads its config from environment variables.",
+              },
+              {
+                label: "Auth",
+                text: "Firebase Authentication for the admin login. The demo build uses one sample account whose credentials are shown on the login page.",
+              },
+              {
+                label: "Code quality",
+                text: "A clean production build and TypeScript check; dependencies trimmed and unused files removed.",
+              },
+            ],
+          },
+          {
+            title: "Status",
+            kind: "text",
+            text: "The repository holds a demo build that runs without a database. Its price list is sample data, not the real tariff, and demo mode writes nothing to Firestore.",
+          },
+        ],
+      },
       homeevent: {
         name: "Home Event",
         year: "2024",

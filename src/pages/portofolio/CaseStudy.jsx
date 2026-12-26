@@ -104,7 +104,7 @@ export default function CaseStudy({ project }) {
           rel="noopener noreferrer"
           className="u-focus inline-flex items-center gap-2 bg-accent px-5 py-3 text-[13px] font-medium tracking-wide text-accent-ink transition-colors duration-200 ease-out hover:bg-accent-hover"
         >
-          {t.ui.designLink}
+          {project.linkLabel ?? t.ui.designLink}
           <span aria-hidden="true">→</span>
         </a>
         <Link

@@ -1,9 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { formattedHo, formattedTokobunga, formattedZis } from "../utils/Loadimg";
+import { formattedHo, formattedTokobunga, formattedZis, formattedLondry } from "../utils/Loadimg";
 import { useLang } from "../i18n/LanguageContext";
 
 const images = {
+  londry: [
+    formattedLondry["Beranda"],
+    formattedLondry["Dashboard"],
+    formattedLondry["Lacak Pesanan"],
+    formattedLondry["Login Admin"],
+  ],
   homeevent: [formattedHo["home1"], formattedHo["Aboutus"], formattedHo["category"]],
   tokobunga: [
     formattedTokobunga["Home2"],
@@ -133,7 +139,7 @@ export default function Porto() {
                       rel="noopener noreferrer"
                       className="u-link text-muted"
                     >
-                      {t.ui.prototype}
+                      {project.prototypeLabel ?? t.ui.prototype}
                     </a>
                   </div>
                 </div>
