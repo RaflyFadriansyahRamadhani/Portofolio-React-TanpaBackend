@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import AppNavbar from "./components/Navbar";
 import AppFoother from "./components/Foother";
+import BatikMotif from "./components/BatikMotif";
 import Home from "./pages/Home";
 import Porto from "./pages/Porto";
 import Contact from "./pages/Contact";
@@ -11,10 +12,22 @@ import Zakatinfak from "./pages/portofolio/Zakatinfak";
 function App() {
   return (
     <Router>
-      <div className="min-h-screen">
+      <div className="relative flex min-h-screen flex-col">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <BatikMotif
+            id="batik-field"
+            variant="field"
+            className="h-full w-full opacity-[0.10] dark:opacity-[0.11]"
+            style={{ "--batik-strength": "0.45" }}
+          />
+        </div>
+
         <AppNavbar />
 
-        <main>
+        <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/porto" element={<Porto />} />
@@ -24,6 +37,14 @@ function App() {
             <Route path="/portofolio/zakatinfak" element={<Zakatinfak />} />
           </Routes>
         </main>
+
+        <div className="relative h-[84px] w-full overflow-hidden border-t border-line">
+          <BatikMotif
+            id="batik-band"
+            variant="stripFoot"
+            className="h-full w-full opacity-[0.45] dark:opacity-[0.5]"
+          />
+        </div>
 
         <AppFoother />
       </div>

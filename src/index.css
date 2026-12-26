@@ -4,14 +4,103 @@
 
 @import "flowbite";
 
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); } /* hanya geser setengah karena ada duplikat */
+:root {
+  color-scheme: light;
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --ink: #17140f;
+  --muted: #5f5a52;
+  --faint: #635c53;
+  --line: #e2dcd3;
+  --accent: #1c3f94;
+  --accent-hover: #16337a;
+  --accent-ink: #ffffff;
+  /* Mega Mendung ramp: 0 is the innermost contour, 6 the outermost */
+  --batik-gap: #faf8f5;
+  --batik-gold: #7d5f18;
+  --batik-0: #16337a;
+  --batik-1: #1c3f94;
+  --batik-2: #2a56b0;
+  --batik-3: #3f6fc9;
+  --batik-4: #5f8bdd;
+  --batik-5: #89aaea;
+  --batik-6: #b6ccf3;
 }
 
-.animate-marquee {
-  display: flex;
-  animation: marquee 20s linear infinite;
-  width: max-content; /* biar sepanjang konten */
+.dark {
+  color-scheme: dark;
+  --bg: #100f0e;
+  --surface: #171614;
+  --ink: #f4f1eb;
+  --muted: #a9a29a;
+  --faint: #9a938a;
+  --line: #2a2724;
+  --accent: #8ab4f8;
+  --accent-hover: #a6c8ff;
+  --accent-ink: #100f0e;
+  --batik-gap: #100f0e;
+  --batik-gold: #c9a227;
+  --batik-0: #182c4d;
+  --batik-1: #223c68;
+  --batik-2: #2f5089;
+  --batik-3: #3f66a8;
+  --batik-4: #547ec4;
+  --batik-5: #6d97e0;
+  --batik-6: #8ab4f8;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@layer components {
+  .u-focus {
+    @apply outline-none;
+  }
+
+  .u-focus:focus-visible,
+  .u-link:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  .u-link {
+    @apply underline decoration-transparent underline-offset-4 transition-colors duration-200 ease-out;
+  }
+
+  .u-link:hover {
+    @apply text-accent decoration-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
