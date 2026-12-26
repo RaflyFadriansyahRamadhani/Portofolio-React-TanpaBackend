@@ -83,6 +83,11 @@ export default function CaseStudy({ project }) {
         <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-muted">
           {project.intro}
         </p>
+        {project.note && (
+          <p className="mt-2 max-w-[58ch] text-[13px] leading-relaxed text-faint">
+            {project.note}
+          </p>
+        )}
       </header>
 
       <dl className="mt-10 grid gap-6 sm:grid-cols-3">
@@ -107,6 +112,17 @@ export default function CaseStudy({ project }) {
           {project.linkLabel ?? t.ui.designLink}
           <span aria-hidden="true">→</span>
         </a>
+        {project.repo && (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="u-focus inline-flex items-center gap-2 border border-line px-5 py-3 text-[13px] font-medium tracking-wide text-ink transition-colors duration-200 ease-out hover:border-accent hover:text-accent"
+          >
+            {t.ui.repo}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
         <Link
           to="/porto"
           className="u-focus inline-flex items-center gap-2 border border-line px-5 py-3 text-[13px] font-medium tracking-wide text-ink transition-colors duration-200 ease-out hover:border-accent hover:text-accent"

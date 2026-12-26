@@ -19,6 +19,7 @@ export const content = {
       tools: "Tools",
       designLink: "Lihat desain",
       certificate: "Lihat sertifikat",
+      repo: "Repositori GitHub",
     },
     hero: {
       kicker: "Portofolio · 2026",
@@ -293,6 +294,8 @@ export const content = {
         tools: "Figma, Laravel, MySQL",
         prototype:
           "https://www.figma.com/proto/GowtNzw6fpkx3dHAS5UEYP/PBW-Home-Event--Copy-?page-id=0%3A1&node-id=66-296",
+        repo: "https://github.com/RaflyFadriansyahRamadhani/HomeEvent",
+        note: "Kode di repositori dibangun ulang dari desain Figma, karena kode aslinya sudah tidak ada.",
         intro:
           "Platform berbasis web yang berfungsi untuk menyalurkan dan memasarkan event kepada masyarakat, dilengkapi dengan artikel dan berita singkat untuk memudahkan pengguna menemukan event terdekat dan relevan.",
         sections: [
@@ -587,6 +590,7 @@ export const content = {
       tools: "Tools",
       designLink: "View design",
       certificate: "View certificate",
+      repo: "GitHub repository",
     },
     hero: {
       kicker: "Portfolio · 2026",
@@ -861,6 +865,8 @@ export const content = {
         tools: "Figma, Laravel, MySQL",
         prototype:
           "https://www.figma.com/proto/GowtNzw6fpkx3dHAS5UEYP/PBW-Home-Event--Copy-?page-id=0%3A1&node-id=66-296",
+        repo: "https://github.com/RaflyFadriansyahRamadhani/HomeEvent",
+        note: "The code in the repository is a rebuild from the Figma design; the original code is gone.",
         intro:
           "A web platform for publishing and promoting events, with short articles and news so people can find nearby, relevant events without hunting across several sites.",
         sections: [

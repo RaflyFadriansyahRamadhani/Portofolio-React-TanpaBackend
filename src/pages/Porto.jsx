@@ -129,6 +129,11 @@ export default function Porto() {
                   <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-muted">
                     {project.overview}
                   </p>
+                  {project.note && (
+                    <p className="mt-2 max-w-[58ch] text-[13px] leading-relaxed text-faint">
+                      {project.note}
+                    </p>
+                  )}
                   <div className="mt-5 flex flex-wrap items-center gap-6 text-[13px]">
                     <Link to={entry.to} className="u-link font-medium text-accent">
                       {t.ui.caseStudy}
@@ -141,6 +146,16 @@ export default function Porto() {
                     >
                       {project.prototypeLabel ?? t.ui.prototype}
                     </a>
+                    {project.repo && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="u-link text-muted"
+                      >
+                        {t.ui.repo}
+                      </a>
+                    )}
                   </div>
                 </div>
 
