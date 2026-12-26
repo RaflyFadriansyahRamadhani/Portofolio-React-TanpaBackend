@@ -1,392 +1,293 @@
-import { formattedLogos, formattedHo } from '../utils/Loadimg';
-import fotodiri from "../assets/fotodiri.png";
+import { Link } from "react-router-dom";
+import fotodiri from "../assets/fotodiri.jpg";
+import { useLang } from "../i18n/LanguageContext";
+import BatikMotif from "../components/BatikMotif";
 
-import { useNavigate } from "react-router-dom";
+const CV_PATH = "/CV Rafly Fadriansyah Ramadhani.pdf";
 
-  
+const socials = [
+  { href: "https://www.linkedin.com/in/rafly-fadriasnyah-ramadhani", label: "LinkedIn" },
+  { href: "https://github.com/RaflyFadriansyahRamadhani", label: "GitHub" },
+  { href: "https://www.instagram.com/rafadhan_19", label: "Instagram" },
+];
 
-const downloadCV = () => {
-  const link = document.createElement("a");
-  link.href = "/CV Rafly Fadriansyah Ramadhani.pdf"; // pastikan cv.pdf ada di folder public/
-  link.download = "CV_Rafly_Fadriansyah_Ramadhani.pdf";
-  link.click();
-};
+const metaClass = "text-[11px] uppercase tracking-[0.2em] text-faint";
 
+function Section({ index, label, children }) {
+  return (
+    <section>
+      <div className="mx-auto w-full max-w-[54rem] px-6">
+        <BatikMotif
+          id={`batik-rule-${index}`}
+          variant="divider"
+          className="h-[64px] w-full opacity-[0.55] dark:opacity-[0.6]"
+        />
+      </div>
+      <div className="mx-auto grid w-full max-w-[54rem] gap-6 px-6 pb-14 pt-10 md:grid-cols-[130px_1fr] md:gap-10 md:pb-20 md:pt-14">
+        <div className="flex items-baseline gap-3 md:block md:pt-1">
+          <p className="text-[10px] tabular-nums tracking-[0.22em] text-accent">
+            {index}
+          </p>
+          <h2 className={`${metaClass} md:mt-1.5`}>{label}</h2>
+        </div>
+        <div>{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function EntryList({ items }) {
+  return (
+    <div className="space-y-10">
+      {items.map((item) => (
+        <div key={item.title + item.period}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className="font-display text-xl font-medium tracking-tight text-ink">
+              {item.title}
+            </h3>
+            <p className="text-xs tabular-nums tracking-wide text-faint">
+              {item.period}
+            </p>
+          </div>
+          <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-muted">
+            {item.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
-  const navigate = useNavigate();
+  const { t } = useLang();
+
   return (
-    <section className="mt-0 w-full min-h-screen bg-slate-900 pt-20">
-      <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 px-6 mt-4">
-        {/* Kolom kiri - Teks */}
-        <div className="text-center md:text-left md:justify-center">
-          <h2 className="text-3xl font-bold text-white">
-            Hi, I’m Rafly Fadriansyah Ramadhani 👋
-          </h2>
+    <div>
+      {/* Hero */}
+      <section className="relative border-b border-line">
+        <div className="relative mx-auto w-full max-w-[54rem] px-6 pb-14 pt-14 md:pb-20 md:pt-20">
+          <div className="grid gap-10 md:grid-cols-[1fr_220px] md:items-end md:gap-12">
+            <div>
+              <p className={`hidden items-center gap-3 md:flex ${metaClass}`}>
+                <span className="h-px w-8 bg-accent" aria-hidden="true" />
+                {t.hero.kicker}
+              </p>
 
-          <p className="mt-3 text-gray-300">
-            Mahasiswa Universitas Gunadarma | UI/UX Desain
-          </p>
-          <div className="mt-6 flex justify-center md:justify-start gap-4">
-            {/* Tombol Contact */}
-            <button
-              type="button"
-              onClick={() => navigate("/contact")}
-              className="bg-white text-gray-800 hover:bg-gray-100 
-                        focus:outline-none focus:ring-4 focus:ring-gray-300 
-                        font-medium rounded-full text-base px-8 py-3
-                        dark:bg-white dark:text-gray-800 dark:hover:bg-gray-200"
-            >
-              Contact
-            </button>
+              <h1 className="mt-7 text-balance font-display text-[2.6rem] font-medium leading-[0.95] tracking-[-0.02em] text-ink sm:text-[3.4rem] md:text-[3.2rem] lg:text-[4.1rem]">
+                Rafly Fadriansyah Ramadhani
+              </h1>
 
-            {/* Tombol Download CV */}
-            <button
-              type="button"
-              onClick={downloadCV}
-              className="bg-gray-800 text-white hover:bg-gray-700 
-                        focus:outline-none focus:ring-4 focus:ring-gray-300 
-                        font-medium rounded-full text-base px-8 py-3
-                        dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
-            >
-              Download CV saya
-            </button>
-          </div>
+              <p className="mt-6 max-w-2xl text-lg leading-[1.35] text-muted md:text-xl">
+                {t.hero.sub.split("·").map((part) => (
+                  <span key={part} className="block">
+                    {part.trim()}
+                  </span>
+                ))}
+              </p>
+              <p className="mt-2 max-w-xl text-sm text-faint">{t.hero.specialties}</p>
 
-
-          <div className="mt-4 flex justify-center md:justify-start">
-            <a
-              href="https://contoh.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block"
-            >
-              <svg
-                className="w-[39px] h-[39px] text-gray-800 dark:text-white"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  fill="currentColor"
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"
-                />
-              </svg>
-            </a>
-
-            <a href="https://www.linkedin.com/in/rafly-fadriasnyah-ramadhani" target='_blank' rel='noopener noreferrer' className='inline-block'>
-              <svg className="w-[39px] h-[39px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd" d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-.988 1.483 1.595 1.595 0 0 1-1.743-.348A1.607 1.607 0 0 1 5.6 4.5a1.601 1.601 0 0 1 1.6 1.606Z" clip-rule="evenodd"/>
-                <path d="M7.2 8.809H4V19.5h3.2V8.809Z"/>
-              </svg>
-            </a>
-
-            <a href="https://www.facebook.com/rafly.f.ramadhani?locale=id_ID" target='_blank' rel='noopener noreferrer' className='inline-block'>
-            <svg className="w-[39px] h-[39px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/>
-            </svg>
-            </a>
-          </div>
-        </div>
-
-
-        {/* Kolom kanan - Foto */}
-        <div className="flex justify-center md:justify-center text-center">
-          <img
-            className="h-auto max-w-xs rounded-lg shadow-xl"
-            src={fotodiri}
-            alt="Foto profil"
-          />
-        </div>
-      </div>
-
-      {/* About Me dan SKILL*/}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-6 py-6">
-        {/* Kiri */}
-        <div>
-          <h2 className="text-3xl font-bold text-white text-center">About Me</h2>
-          <p className="text-gray-300 mt-2 text-justify">
-            Mahasiswa semester 6 Program Studi Sistem Informasi di Universitas Gunadarma dengan fokus utama pada pengembangan website seperti UI/UX, HTML, CSS, PHP. Saya fleksibel, kreatif, dan berpikiran terbuka, serta mampu bekerja secara mandiri atau kelompok dengan memanfaatkan keterampilan kepemimpinan dan manajemen proyek yang saya peroleh melalui keterlibatan aktif di Badan Eksekutif Mahasiswa. Selain itu, minat saya yang tinggi dalam bidang UI/UX, Data Analyst membuat saya mendalami kedua bidang tersebut. sehingga dapat memberikan solusi inovatif yang mendukung pengambilan keputusan yang lebih baik.
-          </p>
-        </div>
-
-        {/* Kanan */}
-        <div>
-          <div>
-            <h2 className="text-3xl font-bold text-white text-center">Skills</h2> 
-              <div className="overflow-hidden w-full bg-transparent py-4">
-                <div className="flex gap-6 animate-marquee">
-                  {/* Set 1 */}
-                  <img src={formattedLogos.figma} alt="Figma" className="w-20 h-20" />
-                  <img src={formattedLogos.html} alt="HTML" className="w-20 h-20" />
-                  <img src={formattedLogos.css} alt="CSS" className="w-20 h-20" />
-                  <img src={formattedLogos.php} alt="PHP" className="w-20 h-20" />
-                  <img src={formattedLogos.mysql} alt="MySQL" className="w-20 h-20" />
-                  <img src={formattedLogos.laravel} alt="Laravel" className="w-20 h-20" />
-                  <img src={formattedLogos['adobe-lightroom']} alt="Adobe Lightroom" className="w-20 h-20" />
-
-                  {/* Set 2 (duplikasi untuk loop mulus) */}
-                  <img src={formattedLogos.figma} alt="Figma" className="w-20 h-20" />
-                  <img src={formattedLogos.html} alt="HTML" className="w-20 h-20" />
-                  <img src={formattedLogos.css} alt="CSS" className="w-20 h-20" />
-                  <img src={formattedLogos.php} alt="PHP" className="w-20 h-20" />
-                  <img src={formattedLogos.mysql} alt="MySQL" className="w-20 h-20" />
-                  <img src={formattedLogos.laravel} alt="Laravel" className="w-20 h-20" />
-                  <img src={formattedLogos['adobe-lightroom']} alt="Adobe Lightroom" className="w-20 h-20" />
-                </div>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/contact"
+                  className="u-focus inline-flex items-center gap-2 bg-accent px-5 py-3 text-[13px] font-medium tracking-wide text-accent-ink transition-colors duration-200 ease-out hover:bg-accent-hover"
+                >
+                  {t.hero.contact}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <a
+                  href={CV_PATH}
+                  download="CV_Rafly_Fadriansyah_Ramadhani.pdf"
+                  className="u-focus inline-flex items-center gap-2 border border-line px-5 py-3 text-[13px] font-medium tracking-wide text-ink transition-colors duration-200 ease-out hover:border-accent hover:text-accent"
+                >
+                  {t.hero.cv}
+                </a>
               </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Pendidikan */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-6 py-6">
-        <div className="flex justify-center mt-8 px-4 py-4">
-          <div className="w-full max-w-3xl bg-gray-800 rounded-2xl shadow-lg p-8">
-            <h2 className="font-bold text-3xl mb-6 text-center text-white">Pendidikan</h2>
-            <ol className="items-center sm:flex justify-center">
-              <li className="relative mb-6 sm:mb-0">
-                <div className="flex items-center">
-                  <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                    <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
-                    </svg>
-                  </div>
-                  <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
-                </div>
-                <div className="mt-3 sm:pe-8 text-center sm:text-left">
-                  <h3 className="text-lg font-semibold text-gray-100">Sekolah Menengah Atas Negeri 23 Jakarta</h3>
-                  <time className="block mb-2 text-sm font-normal leading-none text-gray-400">2019 - 2022</time>
-                  <p className="text-base font-normal text-gray-400">Jurusan Ilmu Pengetahuan Sosial</p>
-                </div>
-              </li>
-              <li className="relative mb-6 sm:mb-0">
-                <div className="flex items-center">
-                  <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                    <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
-                    </svg>
-                  </div>
-                  <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
-                </div>
-                <div className="mt-3 sm:pe-8 text-center sm:text-left">
-                  <h3 className="text-lg font-semibold text-gray-100">Universitas Gunadarma</h3>
-                  <time className="block mb-2 text-sm font-normal leading-none text-gray-400">2022 - Sekarang</time>
-                  <p className="text-base font-normal text-gray-400">Jurusan Sistem Informasi</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-        
-        {/* Organisasi */}
-        <div className="flex justify-center mt-8 px-4 py-4">
-          <div className="w-full max-w-2xl bg-gray-800 rounded-2xl shadow-lg p-8">
-            <h2 className="font-bold text-3xl mb-6 text-center text-white">Organisasi</h2>
-            <ol className="items-start sm:flex justify-center">
-              {/* Item 1 */}
-              <li className="relative mb-6 sm:mb-0">
-                <div className="flex items-center">
-                  <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full 
-                                  ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                    <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        aria-hidden="true">
-                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 
-                              1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 
-                              0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 
-                              1 0 2H5a1 1 0 0 1 0-2Z"/>
-                    </svg>
-                  </div>
-                  <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
-                </div>
-                <div className="mt-3 sm:pe-8 text-center sm:text-left">
-                  <h3 className="text-lg font-semibold text-gray-100">
-                    Ketua Majelis Perwakilan Kelas
-                  </h3>
-                  <time className="block mb-2 text-sm text-gray-400">
-                    2019 - 2020
-                  </time>
-                  <p className="text-base text-gray-400">
-                    Sekolah Menengah Atas Negeri 23 Jakarta
-                  </p>
-                </div>
-              </li>
-
-              {/* Item 2 */}
-              <li className="relative mb-6 sm:mb-0">
-                <div className="flex items-center">
-                  <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full 
-                                  ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                    <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        aria-hidden="true">
-                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 
-                              1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 
-                              0-2 2v2h20V4ZM0 18a2 2 0 0 
-                              0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 
-                              1 0 2H5a1 1 0 0 1 0-2Z"/>
-                    </svg>
-                  </div>
-                  <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
-                </div>
-                <div className="mt-3 sm:pe-8 text-center sm:text-left">
-                  <h3 className="text-lg font-semibold text-gray-100">
-                    Staff Politik dan Kesejahteraan Mahasiswa
-                  </h3>
-                  <time className="block mb-2 text-sm text-gray-400">
-                    2023 - 2024
-                  </time>
-                  <p className="text-base text-gray-400">
-                    Badan Eksekutif Mahasiswa FIKTI, Universitas Gunadarma
-                  </p>
-                </div>
-              </li>
-
-              {/* Item 3 */}
-              <li className="relative mb-6 sm:mb-0">
-                <div className="flex items-center">
-                  <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full 
-                                  ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                    <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        aria-hidden="true">
-                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 
-                              1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 
-                              0-2 2v2h20V4ZM0 18a2 2 0 0 
-                              0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 
-                              1 0 2H5a1 1 0 0 1 0-2Z"/>
-                    </svg>
-                  </div>
-                  <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
-                </div>
-                <div className="mt-3 sm:pe-8 text-center sm:text-left">
-                  <h3 className="text-lg font-semibold text-gray-100">
-                    Staff Media
-                  </h3>
-                  <time className="block mb-2 text-sm text-gray-400">
-                    2024
-                  </time>
-                  <p className="text-base text-gray-400">
-                    Pemilihan Umum Raya, Badan Eksekutif Mahasiswa FIKTI, Universitas Gunadarma
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-    {/* Pengalaman Project */}
-    <div className="flex justify-center mt-1 px-4 py-4">
-      <div className="w-full max-w-5xl bg-gray-800 rounded-2xl shadow-lg p-8">
-        <h2 className="text-3xl font-bold mb-6 text-center text-white">Projek</h2>
-        <ol className="items-center sm:flex justify-center">
-
-          {/* Item 1 */}
-          <li className="relative mb-6 sm:mb-0">
-            <div className="flex items-center">
-              <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full 
-                              ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    aria-hidden="true">
-                  <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 
-                          1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 
-                          0-2 2v2h20V4ZM0 18a2 2 0 0 
-                          0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 
-                          1 0 2H5a1 1 0 0 1 0-2Z"/>
-                </svg>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="u-link text-muted"
+                  >
+                    {social.label}
+                  </a>
+                ))}
               </div>
-              <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
             </div>
-            <div className="mt-3 sm:pe-8 text-center sm:text-left">
-              <h3 className="text-lg font-semibold text-gray-100">Toko Bunga</h3>
-              <time className="block mb-2 text-sm text-gray-400">2024</time>
-              <p className="text-base text-gray-400">
-                UI/UX, Sistem Basis Data, Akademik Projek
+
+            <div className="order-first flex items-center gap-4 sm:gap-5 md:order-none md:block">
+              <img
+                src={fotodiri}
+                alt="Rafly Fadriansyah Ramadhani"
+                className="aspect-[4/5] w-[120px] shrink-0 rounded-xl border border-line object-cover object-[center_18%] sm:w-[132px] md:w-full"
+              />
+              <p className={`flex items-center gap-3 md:hidden ${metaClass}`}>
+                <span className="h-px w-6 shrink-0 bg-accent sm:w-8" aria-hidden="true" />
+                {t.hero.kicker}
               </p>
             </div>
-          </li>
+          </div>
+        </div>
+      </section>
 
-          {/* Item 2 */}
-          <li className="relative mb-6 sm:mb-0">
-            <div className="flex items-center">
-              <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full 
-                              ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    aria-hidden="true">
-                  <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 
-                          1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 
-                          0-2 2v2h20V4ZM0 18a2 2 0 0 
-                          0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 
-                          1 0 2H5a1 1 0 0 1 0-2Z"/>
-                </svg>
-              </div>
-              <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
-            </div>
-            <div className="mt-3 sm:pe-8 text-center sm:text-left">
-              <h3 className="text-lg font-semibold text-gray-100">Home Event</h3>
-              <time className="block mb-2 text-sm text-gray-400">2024</time>
-              <p className="text-base text-gray-400">
-                UI/UX, Web Development, Akademik Projek
-              </p>
-            </div>
-          </li>
+      {/* Batik band */}
+      <div className="relative h-[84px] w-full overflow-hidden">
+        <BatikMotif
+          id="batik-hero-band"
+          variant="strip"
+          className="h-full w-full opacity-[0.45] dark:opacity-[0.5]"
+        />
+      </div>
 
-          {/* Item 3 */}
-          <li className="relative mb-6 sm:mb-0">
-            <div className="flex items-center">
-              <div className="z-10 flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full 
-                              ring-0 ring-white dark:bg-blue-900 sm:ring-8 dark:ring-gray-900 shrink-0">
-                <svg className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    aria-hidden="true">
-                  <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 
-                          1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 
-                          0-2 2v2h20V4ZM0 18a2 2 0 0 
-                          0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 
-                          1 0 2H5a1 1 0 0 1 0-2Z"/>
-                </svg>
-              </div>
-              <div className="hidden sm:flex w-full bg-gray-200 h-0.5 dark:bg-gray-700"></div>
+      {/* Facts */}
+      <div className="border-b border-line">
+        <dl className="mx-auto grid w-full max-w-[54rem] gap-y-5 px-6 py-6 sm:grid-cols-3 sm:gap-y-0 sm:py-7">
+          {t.facts.map((fact, i) => (
+            <div
+              key={fact.label}
+              className={i === 0 ? "" : "sm:border-l sm:border-line sm:pl-6"}
+            >
+              <dt className="text-[10px] uppercase tracking-[0.2em] text-faint">
+                {fact.label}
+              </dt>
+              <dd className="mt-1.5 text-[13px] leading-snug text-ink">
+                {fact.value}
+              </dd>
             </div>
-            <div className="mt-3 sm:pe-8 text-center sm:text-left">
-              <h3 className="text-lg font-semibold text-gray-100">
-                Aplikasi Zakat, Infak, dan Sedekah
+          ))}
+        </dl>
+      </div>
+
+      {/* Tentang */}
+      <Section index="01" label={t.sections.about}>
+        <p className="max-w-[62ch] text-pretty text-[15px] leading-[1.75] text-muted">
+          {t.about}
+        </p>
+      </Section>
+
+      {/* Pengalaman */}
+      <Section index="02" label={t.sections.skills}>
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {t.skills.map((group) => (
+            <div key={group.title}>
+              <h3 className="border-b border-line pb-2 text-[11px] uppercase tracking-[0.18em] text-faint">
+                {group.title}
               </h3>
-              <time className="block mb-2 text-sm text-gray-400">2025</time>
-              <p className="text-base text-gray-400">
-                UI/UX, Akademik Projek, Penelitian Ilmiah
-              </p>
+              <ul className="mt-3 space-y-1.5">
+                {group.items.map((item) => (
+                  <li key={item} className="text-[14px] leading-[1.6] text-muted">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </li>
+          ))}
+        </div>
+      </Section>
 
-        </ol>
-      </div>
+      <Section index="03" label={t.sections.experience}>
+        <div className="space-y-12">
+          {t.experience.map((job) => (
+            <article key={job.title}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-display text-2xl font-medium tracking-tight text-ink">
+                  {job.title}
+                </h3>
+                <p className="text-xs tabular-nums tracking-wide text-faint">
+                  {job.period}
+                </p>
+              </div>
+              <p className="mt-1.5 text-sm text-muted">
+                {job.org} <span className="text-faint">· {job.place}</span>
+              </p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-faint">
+                {job.type} · {job.duration}
+              </p>
+              <ul className="mt-4 space-y-2">
+                {job.points.map((point) => (
+                  <li
+                    key={point}
+                    className="relative max-w-[62ch] pl-5 text-[15px] leading-[1.7] text-muted before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-line"
+                  >
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section index="04" label={t.sections.education}>
+        <EntryList items={t.education} />
+      </Section>
+
+      <Section index="05" label={t.sections.organisations}>
+        <EntryList items={t.organisations} />
+      </Section>
+
+      <Section index="06" label={t.sections.certifications}>
+        <ul className="grid gap-x-10 sm:grid-cols-2">
+          {t.certifications.map((cert) => (
+            <li key={cert.name} className="border-t border-line py-3">
+              <p className="text-[15px] font-medium text-ink">{cert.name}</p>
+              {cert.detail && (
+                <p className="mt-0.5 text-sm text-muted">{cert.detail}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section index="07" label={t.sections.projects}>
+        <div className="divide-y divide-line border-y border-line">
+          {t.projectList.map((entry, i) => {
+            const project = t.projects[entry.key];
+            return (
+              <Link
+                key={entry.key}
+                to={entry.to}
+                className="u-focus group flex flex-col gap-1 py-5 transition-colors duration-200 ease-out sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="text-[10px] tabular-nums tracking-[0.18em] text-faint">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-medium tracking-tight text-ink transition-colors duration-200 ease-out group-hover:text-accent">
+                      {project.name}
+                    </p>
+                    <p className="mt-1 text-[12px] text-faint">
+                      {project.role} · {project.tools}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="text-xs tabular-nums text-faint">
+                    {project.year}
+                  </span>
+                  <span
+                    className="text-sm text-faint transition-all duration-200 ease-out group-hover:translate-x-1 group-hover:text-accent"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        <Link
+          to="/porto"
+          className="u-link mt-8 inline-block text-[13px] font-medium text-accent"
+        >
+          {t.ui.viewAll}
+        </Link>
+      </Section>
     </div>
-
-
-
-      
-
-
-    </section>
   );
 }

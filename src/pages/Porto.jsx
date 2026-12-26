@@ -1,213 +1,158 @@
 import { useState } from "react";
-import {
-  formattedHo,
-  formattedTokobunga,
-  formattedZis,
-} from "../utils/Loadimg";
 import { Link } from "react-router-dom";
+import { formattedHo, formattedTokobunga, formattedZis } from "../utils/Loadimg";
+import { useLang } from "../i18n/LanguageContext";
 
-/* =======================
-   Reusable Carousel
-======================= */
-function Carousel({ images, mobile }) {
+const images = {
+  homeevent: [formattedHo["home1"], formattedHo["Aboutus"], formattedHo["category"]],
+  tokobunga: [
+    formattedTokobunga["Home2"],
+    formattedTokobunga["Detail About Chart"],
+    formattedTokobunga["Explore"],
+  ],
+  zakatinfak: [
+    formattedZis["Home"],
+    formattedZis["Zakat Fitrah"],
+    formattedZis["Profil"],
+    formattedZis["Sedekahku"],
+  ],
+};
+
+function Carousel({ slides, mobile, label }) {
   const [current, setCurrent] = useState(0);
 
-  const nextSlide = () => {
-    setCurrent((prev) => (prev + 1) % images.length);
-  };
-
-  const prevSlide = () => {
-    setCurrent((prev) => (prev - 1 + images.length) % images.length);
+  const move = (step) => {
+    setCurrent((prev) => (prev + step + slides.length) % slides.length);
   };
 
   return (
-    <div className="relative w-full md:w-1/2 flex justify-center items-center bg-gray-100 dark:bg-gray-900">
-      <img
-        src={images[current]}
-        alt="Portfolio Preview"
-        className={`object-contain ${
-          mobile
-            ? "h-[500px] w-[250px] rounded-xl border shadow-lg"
-            : "w-full h-80 md:h-full object-cover"
-        }`}
-      />
-
-      <button
-        onClick={prevSlide}
-        className="absolute top-1/2 left-3 -translate-y-1/2 bg-black/50 text-white px-3 py-2 rounded-full"
-      >
-        ‹
-      </button>
-
-      <button
-        onClick={nextSlide}
-        className="absolute top-1/2 right-3 -translate-y-1/2 bg-black/50 text-white px-3 py-2 rounded-full"
-      >
-        ›
-      </button>
-
-      <div className="absolute bottom-3 flex gap-2">
-        {images.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setCurrent(idx)}
-            className={`w-3 h-3 rounded-full ${
-              idx === current ? "bg-white" : "bg-gray-400"
-            }`}
+    <div className="relative overflow-hidden border border-line bg-surface">
+      {mobile ? (
+        <div className="flex justify-center py-8">
+          <img
+            src={slides[current]}
+            alt={`${label} — ${current + 1}`}
+            className="h-[380px] w-auto border border-line"
           />
-        ))}
-      </div>
+        </div>
+      ) : (
+        <img
+          src={slides[current]}
+          alt={`${label} — ${current + 1}`}
+          className="aspect-[4/3] w-full object-cover object-top"
+        />
+      )}
+
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label="‹"
+            className="u-focus absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-line bg-bg text-muted transition-colors duration-200 ease-out hover:border-accent hover:text-accent"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            aria-label="›"
+            className="u-focus absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border border-line bg-bg text-muted transition-colors duration-200 ease-out hover:border-accent hover:text-accent"
+          >
+            ›
+          </button>
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setCurrent(index)}
+                aria-label={`${index + 1}`}
+                className={`u-focus h-1.5 w-1.5 transition-colors duration-200 ease-out ${
+                  index === current ? "bg-accent" : "bg-line hover:bg-faint"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
 
-/* =======================
-  Portofolio Page
-======================= */
 export default function Porto() {
-  const projectData = [
-    {
-      title: "Home Event",
-      type: "Web UI Design · Academic Project",
-      overview:
-        "Website event management berbasis web untuk membantu pengguna mengelola dan mempublikasikan acara secara terstruktur.",
-      role: "UI/UX Designer, Web Developer",
-      tools: "Figma, Laravel, MySQL",
-      link: "https://www.figma.com/proto/GowtNzw6fpkx3dHAS5UEYP/PBW-Home-Event--Copy-?page-id=0%3A1&node-id=66-296",
-      linkcase: "/portofolio/homeevent",
-      images: [
-        formattedHo["home1"],
-        formattedHo["Aboutus"],
-        formattedHo["category"],
-      ],
-    },
-    {
-      title: "Toko Bunga",
-      type: "Web UI Design · Academic Project",
-      overview:
-        "Perancangan antarmuka website toko bunga dengan fokus pada kemudahan eksplorasi produk dan penyajian informasi.",
-      role: "UI/UX Designer",
-      tools: "Figma",
-      link: "https://www.figma.com/proto/hrjijnIJpFQMB2ygiy4mL7/Tugas-SBD?page-id=0%3A1&node-id=65-33",
-      linkcase: "/portofolio/tokobunga",
-      images: [
-        formattedTokobunga["Home2"],
-        formattedTokobunga["Detail About Chart"],
-        formattedTokobunga["Explore"],
-      ],
-    },
-    {
-      title: "Aplikasi Zakat, Infak, dan Sedekah",
-      type: "Mobile App Design · Academic Project · Penelitia Ilmiah",
-      overview:
-        "Perancangan UI aplikasi ZIS dengan pendekatan Jakob’s Law dan Cognitive Load untuk menciptakan pengalaman pengguna yang sederhana dan intuitif.",
-      role: "UI/UX Designer",
-      tools: "Figma, Heuristic Evaluation",
-      link: "https://www.figma.com/proto/IPuvuPz1vy0BAlaVynkdYp/App-mobile-Zakat?page-id=0%3A1&node-id=159-218",
-      linkcase: "/portofolio/zakatinfak",
-      images: [
-        formattedZis["Home"],
-        formattedZis["Zakat Fitrah"],
-        formattedZis["Profil"],
-        formattedZis["Sedekahku"],
-      ],
-      mobile: true,
-    },
-  ];
+  const { t } = useLang();
 
   return (
-    <section className="pt-24 pb-24 bg-slate-900">
-      {/* Header */}
-      <div className="max-w-4xl mx-auto text-center mb-14 px-4">
-        <h2 className="text-3xl font-bold text-white mb-4">
-          Portofolio UI/UX
-        </h2>
-        <p className="text-gray-400">
-          Kumpulan project UI/UX yang berfokus pada perancangan antarmuka,
-          alur pengguna, dan pengalaman penggunaan aplikasi.
+    <div className="mx-auto w-full max-w-[54rem] px-6 pb-20 pt-14">
+      <header className="max-w-xl">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-faint">
+          {t.portfolio.index}
         </p>
-      </div>
+        <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-ink md:text-5xl">
+          {t.portfolio.title}
+        </h1>
+        <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-muted">
+          {t.portfolio.intro}
+        </p>
+      </header>
 
-      {/* Project List */}
-      <div className="space-y-12">
-        {projectData.map((project, idx) => (
-          <div key={idx} className="flex justify-center px-4">
-            <div className="flex flex-col md:flex-row bg-white dark:bg-gray-800 rounded-xl shadow-lg max-w-5xl overflow-hidden">
+      <div className="mt-14 space-y-20">
+        {t.projectList.map((entry, index) => {
+          const project = t.projects[entry.key];
+          return (
+            <article key={entry.key}>
+              <div className="mb-4 flex items-baseline justify-between gap-6 border-b border-line pb-3">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-faint">
+                  {String(index + 1).padStart(2, "0")} — {project.type}
+                </p>
+                <p className="text-xs tabular-nums text-faint">{project.year}</p>
+              </div>
+
               <Carousel
-                images={project.images}
-                mobile={project.mobile}
+                slides={images[entry.key]}
+                mobile={entry.key === "zakatinfak"}
+                label={project.name}
               />
 
-              <div className="p-8 flex flex-col justify-center md:w-1/2">
-                <span className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                  {project.type}
-                </span>
-
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                  {project.title}
-                </h3>
-
-                <p className="text-gray-700 dark:text-gray-300 mb-6">
-                  {project.overview}
-                </p>
-
-                <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                  <p>
-                    <span className="font-semibold">Role:</span>{" "}
-                    {project.role}
+              <div className="mt-6 grid gap-6 md:grid-cols-[1fr_220px] md:gap-10">
+                <div>
+                  <h2 className="font-display text-2xl font-medium tracking-tight text-ink">
+                    {project.name}
+                  </h2>
+                  <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-muted">
+                    {project.overview}
                   </p>
-                  <p>
-                    <span className="font-semibold">Tools:</span>{" "}
-                    {project.tools}
-                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-6 text-[13px]">
+                    <Link to={entry.to} className="u-link font-medium text-accent">
+                      {t.ui.caseStudy}
+                    </Link>
+                    <a
+                      href={project.prototype}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="u-link text-muted"
+                    >
+                      {t.ui.prototype}
+                    </a>
+                  </div>
                 </div>
 
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6"
-                >
-                  <button className="bg-white text-gray-800 hover:bg-gray-100 
-                    focus:outline-none focus:ring-4 focus:ring-gray-300 
-                    font-medium rounded-full text-base px-8 py-3
-                    dark:bg-white dark:text-gray-800 dark:hover:bg-gray-200">
-                    View UI/UX Case Study
-                  </button>
-                  
-                </a>
-                <Link
-                  to={project.linkcase}
-                  className="mt-6 inline-block"
-                >
-                  <button className="
-                    bg-white/30
-                    backdrop-blur-md
-                    border border-white/30
-                    text-white
-                    shadow-lg shadow-black/10
-                    hover:bg-white/40
-                    focus:outline-none
-                    focus:ring-4
-                    focus:ring-white/30
-                    font-medium
-                    rounded-full
-                    text-base
-                    px-8
-                    py-3
-                  ">
-
-                    View Case Study
-                  </button>
-
-                </Link>
-
-
+                <dl className="space-y-2 text-[13px] md:pt-1">
+                  <div className="flex gap-3 border-t border-line pt-2">
+                    <dt className="w-16 shrink-0 text-faint">{t.ui.role}</dt>
+                    <dd className="text-muted">{project.role}</dd>
+                  </div>
+                  <div className="flex gap-3 border-t border-line pt-2">
+                    <dt className="w-16 shrink-0 text-faint">{t.ui.tools}</dt>
+                    <dd className="text-muted">{project.tools}</dd>
+                  </div>
+                </dl>
               </div>
-            </div>
-          </div>
-        ))}
+            </article>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }
