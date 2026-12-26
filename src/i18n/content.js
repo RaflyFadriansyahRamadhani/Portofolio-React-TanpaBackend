@@ -1,0 +1,856 @@
+export const content = {
+  id: {
+    nav: {
+      home: "Home",
+      portfolio: "Portofolio",
+      contact: "Kontak",
+      homeLabel: "Beranda",
+    },
+    ui: {
+      themeDark: "Aktifkan tema gelap",
+      themeLight: "Aktifkan tema terang",
+      langGroup: "Pilih bahasa",
+      back: "Kembali ke portofolio",
+      caseStudy: "Studi kasus",
+      prototype: "Prototype Figma",
+      viewAll: "Lihat semua portofolio",
+      role: "Role",
+      platform: "Platform",
+      tools: "Tools",
+      designLink: "Lihat desain",
+    },
+    hero: {
+      kicker: "Portofolio · 2026",
+      sub: "IT Support & IT Asset Management · Fresh Graduate S.Kom",
+      specialties: "Helpdesk · Hardware & Software Troubleshooting · IT Inventory",
+      contact: "Hubungi saya",
+      cv: "Download CV",
+    },
+    facts: [
+      { label: "Lokasi", value: "Jakarta, Indonesia" },
+      { label: "Ketersediaan", value: "Terbuka untuk peran penuh waktu" },
+      { label: "Fokus", value: "IT Support & IT Asset Management" },
+    ],
+    sections: {
+      about: "Tentang",
+      skills: "Keahlian",
+      experience: "Pengalaman",
+      education: "Pendidikan",
+      organisations: "Organisasi",
+      certifications: "Sertifikasi",
+      projects: "Projek",
+    },
+    about:
+      "Fresh graduate S.Kom Program Studi Sistem Informasi Universitas Gunadarma dengan IPK 3,73. Pengalaman saya di IT Asset Management PT Bank Sinarmas Tbk dan IT Support Pemerintah Provinsi DKI Jakarta membentuk cara kerja saya: teliti dengan data inventaris, terbiasa menangani masalah hardware dan software pengguna, serta mendokumentasikan setiap pekerjaan sesuai prosedur. Saya juga memegang sertifikasi BNSP Application Development Design, Oracle Database, SQL Server, dan Fundamental DBMS, jadi nyaman bekerja dengan data dan basis data. Saya terbuka pada peran IT Support, Helpdesk, Technical Support, dan IT Asset Management.",
+    skills: [
+      {
+        title: "IT Support & Operasional",
+        items: [
+          "Troubleshooting hardware & software",
+          "Manajemen aset & inventaris IT",
+          "Stock opname & rekonsiliasi data",
+          "Google Workspace",
+        ],
+      },
+      {
+        title: "Desain & UI/UX",
+        items: ["Figma", "Prototipe interaktif", "Perancangan antarmuka", "Adobe Lightroom"],
+      },
+      { title: "Web", items: ["HTML", "CSS", "PHP", "Laravel"] },
+      {
+        title: "Basis Data",
+        items: ["MySQL", "SQL Server", "Oracle Database", "Fundamental DBMS"],
+      },
+    ],
+    experience: [
+      {
+        title: "IT Asset Management",
+        org: "PT Bank Sinarmas Tbk",
+        place: "Jakarta Pusat",
+        period: "Sep 2026 — Des 2026",
+        type: "Magang",
+        duration: "4 bulan",
+        points: [
+          "Mengelola dan mengategorikan aset IT yang tidak terpakai, serta memverifikasi stok gudang.",
+          "Menyiapkan barang untuk penghapusan lengkap dengan dokumentasi dan berita acara serah terima sesuai prosedur internal.",
+          "Merekonsiliasi data inventaris dalam jumlah besar dengan hasil stock opname fisik menggunakan Google Workspace.",
+        ],
+      },
+      {
+        title: "IT Support Officer",
+        org: "Pemerintah Provinsi DKI Jakarta",
+        place: "Balai Kota DKI Jakarta",
+        period: "Feb 2026 — Mei 2026",
+        type: "Magang",
+        duration: "4 bulan",
+        points: [
+          "Memberikan dukungan penyelesaian masalah hardware dan software dasar bagi pengguna.",
+          "Melakukan troubleshooting awal pada perangkat pengguna dan sistem perkantoran.",
+          "Membantu data entry dan pengolahan data untuk kebutuhan operasional.",
+        ],
+      },
+    ],
+    education: [
+      {
+        title: "Universitas Gunadarma",
+        detail: "Sistem Informasi · IPK 3,73",
+        period: "2022 — 2026",
+      },
+      {
+        title: "SMA Negeri 23 Jakarta",
+        detail: "Jurusan Ilmu Pengetahuan Sosial",
+        period: "2019 — 2022",
+      },
+    ],
+    organisations: [
+      {
+        title: "Staff Politik dan Kesejahteraan Mahasiswa",
+        detail: "Badan Eksekutif Mahasiswa FIKTI, Universitas Gunadarma",
+        period: "2023 — 2024",
+      },
+      {
+        title: "Staff Media",
+        detail:
+          "Pemilihan Umum Raya, Badan Eksekutif Mahasiswa FIKTI, Universitas Gunadarma",
+        period: "2024",
+      },
+      {
+        title: "Ketua Majelis Perwakilan Kelas",
+        detail: "SMA Negeri 23 Jakarta",
+        period: "2019 — 2020",
+      },
+    ],
+    certifications: [
+      { name: "Sertifikasi Kompetensi BNSP", detail: "Application Development Design" },
+      { name: "Oracle Database" },
+      { name: "SQL Server" },
+      { name: "Fundamental DBMS" },
+    ],
+    projectList: [
+      { key: "tokobunga", to: "/portofolio/tokobunga" },
+      { key: "homeevent", to: "/portofolio/homeevent" },
+      { key: "zakatinfak", to: "/portofolio/zakatinfak" },
+    ],
+    portfolio: {
+      title: "Portofolio",
+      intro:
+        "Kumpulan proyek UI/UX dan pengembangan web dari perkuliahan, mulai dari riset, perancangan antarmuka, sampai implementasi.",
+      index: "Karya terpilih",
+    },
+    projects: {
+      homeevent: {
+        name: "Home Event",
+        year: "2024",
+        type: "Academic Project",
+        tags: "UI/UX · Web Development",
+        overview:
+          "Website event management berbasis web untuk membantu pengguna mengelola dan mempublikasikan acara secara terstruktur.",
+        role: "UI/UX Designer, Web Developer",
+        platform: "Web Application",
+        tools: "Figma, Laravel, MySQL",
+        prototype:
+          "https://www.figma.com/proto/GowtNzw6fpkx3dHAS5UEYP/PBW-Home-Event--Copy-?page-id=0%3A1&node-id=66-296",
+        intro:
+          "Platform berbasis web yang berfungsi untuk menyalurkan dan memasarkan event kepada masyarakat, dilengkapi dengan artikel dan berita singkat untuk memudahkan pengguna menemukan event terdekat dan relevan.",
+        sections: [
+          {
+            title: "Problem Statement",
+            kind: "list",
+            items: [
+              "Informasi event tersebar di banyak platform",
+              "Sulit menemukan event berdasarkan lokasi terdekat",
+              "Event komunitas atau skala kecil kurang terekspos",
+              "Pengguna harus membuka banyak sumber untuk satu informasi event",
+            ],
+          },
+          {
+            title: "Solution",
+            kind: "text",
+            text: "Home Event dirancang sebagai platform terpusat yang menggabungkan daftar event, artikel, dan berita singkat dalam satu sistem. Pengguna dapat dengan mudah menemukan event, membaca informasi pendukung, serta memperoleh konteks sebelum menghadiri sebuah acara.",
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Event Listing",
+                desc: "Menampilkan daftar event dengan informasi utama seperti judul, tanggal, lokasi, dan kategori.",
+              },
+              {
+                title: "Search & Category",
+                desc: "Fitur pencarian dan filter event untuk mempermudah pengguna menemukan event yang relevan.",
+              },
+              {
+                title: "Event Detail Page",
+                desc: "Halaman detail berisi deskripsi lengkap event, waktu, lokasi, dan informasi penyelenggara.",
+              },
+              {
+                title: "Article & News",
+                desc: "Artikel dan berita singkat terkait event untuk meningkatkan awareness dan engagement pengguna.",
+              },
+              {
+                title: "Event Publishing",
+                desc: "Penyelenggara dapat mempublikasikan event sehingga menjangkau audiens yang lebih luas.",
+              },
+            ],
+          },
+          {
+            title: "User Flow",
+            kind: "ordered",
+            items: [
+              "User membuka Home Event",
+              "User melihat event atau artikel di homepage",
+              "User melakukan pencarian atau memilih kategori",
+              "User membuka detail event",
+              "User mendapatkan informasi lengkap terkait event",
+            ],
+          },
+          {
+            title: "UX Considerations",
+            kind: "list",
+            items: [
+              "Layout mengikuti pola website event yang umum digunakan",
+              "Informasi disajikan bertahap untuk mengurangi cognitive load",
+              "Visual hierarchy memprioritaskan judul, tanggal, dan lokasi",
+              "Konsistensi desain antar event dan artikel",
+            ],
+          },
+          {
+            title: "Result & Impact",
+            kind: "text",
+            text: "Home Event membantu pengguna menemukan event dengan lebih cepat, meningkatkan eksposur event komunitas, serta menyatukan informasi event dan berita dalam satu platform yang mudah digunakan.",
+          },
+        ],
+      },
+      tokobunga: {
+        name: "Website Toko Bunga",
+        year: "2024",
+        type: "Academic Project",
+        tags: "UI/UX · Sistem Basis Data",
+        overview:
+          "Perancangan antarmuka website toko bunga dengan fokus pada kemudahan eksplorasi produk dan penyajian informasi.",
+        role: "UI/UX Designer",
+        platform: "Web Application",
+        tools: "Figma",
+        prototype:
+          "https://www.figma.com/proto/hrjijnIJpFQMB2ygiy4mL7/Tugas-SBD?page-id=0%3A1&node-id=65-33",
+        intro:
+          "Perancangan antarmuka website toko bunga yang berfokus pada kemudahan eksplorasi produk dan proses pembelian, dengan konsep seperti online shop serta dukungan layanan pengantaran untuk memudahkan pembeli.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "Pembelian bunga sering dilakukan untuk kebutuhan mendadak seperti hadiah, ucapan, atau acara tertentu. Namun, tidak semua toko bunga memiliki media digital yang memudahkan pelanggan melihat produk, mengetahui harga, dan melakukan pemesanan dengan cepat.",
+          },
+          {
+            title: "Problem Statement",
+            kind: "list",
+            items: [
+              "Pembeli harus datang langsung atau bertanya satu per satu melalui chat",
+              "Produk bunga sulit dieksplorasi secara visual",
+              "Tidak ada sistem tampilan produk yang rapi seperti online shop",
+              "Proses pemesanan kurang praktis",
+            ],
+          },
+          {
+            title: "Solution",
+            kind: "text",
+            text: "Website toko bunga dirancang menyerupai konsep online shop agar mudah dipahami oleh pengguna. Tampilan produk dibuat visual, sederhana, dan informatif sehingga pembeli dapat dengan cepat memilih bunga yang diinginkan tanpa kebingungan.",
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Product Listing",
+                desc: "Menampilkan berbagai jenis bunga dalam bentuk card produk lengkap dengan foto, nama, dan harga.",
+              },
+              {
+                title: "Product Detail",
+                desc: "Halaman detail produk berisi deskripsi singkat, harga, dan informasi tambahan.",
+              },
+              {
+                title: "Category & Explore",
+                desc: "Pengelompokan produk untuk memudahkan pembeli menemukan bunga sesuai kebutuhan.",
+              },
+              {
+                title: "Delivery Information",
+                desc: "Informasi layanan pengantaran untuk memudahkan pembeli yang tidak bisa datang langsung.",
+              },
+              {
+                title: "Simple Checkout Flow",
+                desc: "Alur pemesanan dibuat singkat dan mudah dipahami oleh pembeli.",
+              },
+            ],
+          },
+          {
+            title: "User Flow",
+            kind: "ordered",
+            items: [
+              "User membuka website toko bunga",
+              "User melihat daftar produk atau memilih kategori",
+              "User membuka detail produk bunga",
+              "User melakukan pemesanan",
+              "Bunga diproses dan dikirim ke alamat tujuan",
+            ],
+          },
+          {
+            title: "Design Consideration",
+            kind: "list",
+            items: [
+              "Tampilan dibuat menyerupai online shop agar familiar",
+              "Fokus pada visual produk bunga",
+              "Minim teks agar pengguna cepat mengambil keputusan",
+              "Navigasi sederhana dan mudah diakses",
+            ],
+          },
+          {
+            title: "Result",
+            kind: "text",
+            text: "Dengan desain ini, pembeli dapat dengan mudah melihat produk bunga, memahami harga, serta melakukan pemesanan tanpa proses yang rumit. Website membantu toko bunga menjangkau pelanggan lebih luas dan meningkatkan kenyamanan pembelian.",
+          },
+        ],
+      },
+      zakatinfak: {
+        name: "Aplikasi Zakat, Infak, dan Sedekah",
+        year: "2025",
+        type: "Academic Project · Penelitian Ilmiah",
+        tags: "UI/UX · Penelitian Ilmiah",
+        overview:
+          "Perancangan UI aplikasi ZIS dengan pendekatan Jakob's Law dan Cognitive Load untuk menciptakan pengalaman pengguna yang sederhana dan intuitif.",
+        role: "UI/UX Designer",
+        platform: "Mobile Application",
+        tools: "Figma, Heuristic Evaluation",
+        prototype:
+          "https://www.figma.com/proto/IPuvuPz1vy0BAlaVynkdYp/App-mobile-Zakat?page-id=0%3A1&node-id=159-218",
+        intro:
+          "Perancangan user interface aplikasi pembayaran zakat, infak, dan sedekah berbasis mobile dengan pendekatan teori Jakob's Law dan Cognitive Load untuk menciptakan pengalaman pengguna yang sederhana, intuitif, dan mudah digunakan.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "Zakat, infak, dan sedekah merupakan amalan sosial dalam Islam yang berperan penting dalam mendukung kesejahteraan masyarakat. Seiring perkembangan teknologi, proses penyaluran ZIS mengalami transformasi digital melalui aplikasi. Namun, tidak semua aplikasi ZIS dirancang dengan mempertimbangkan kenyamanan dan kemudahan pengguna.",
+          },
+          {
+            title: "Problem Statement",
+            kind: "list",
+            items: [
+              "Tampilan aplikasi ZIS cenderung kompleks dan membingungkan",
+              "User kesulitan memahami alur pembayaran",
+              "Terlalu banyak informasi ditampilkan dalam satu layar",
+              "Kurangnya konsistensi desain dengan aplikasi yang sudah familiar",
+            ],
+          },
+          {
+            title: "Objective",
+            kind: "text",
+            text: "Merancang antarmuka aplikasi ZIS yang sederhana, intuitif, dan mudah digunakan dengan menerapkan prinsip Jakob's Law dan Cognitive Load, sehingga user dapat menunaikan zakat, infak, dan sedekah secara efisien tanpa beban kognitif berlebih.",
+          },
+          {
+            title: "Design Solution",
+            kind: "list",
+            items: [
+              "Mengadopsi pola desain yang sudah familiar bagi user",
+              "Menyederhanakan tampilan dan alur pembayaran",
+              "Menampilkan informasi secara bertahap",
+              "Menghilangkan elemen visual yang tidak relevan",
+            ],
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Pembayaran Zakat",
+                desc: "Fitur pembayaran zakat mal dan zakat fitrah dengan alur yang jelas dan sederhana.",
+              },
+              {
+                title: "Pembayaran Infak dan Sedekah",
+                desc: "User dapat menyalurkan infak dan sedekah dengan pilihan nominal yang fleksibel.",
+              },
+              {
+                title: "Kalkulator Zakat",
+                desc: "Membantu user menghitung kewajiban zakat secara otomatis.",
+              },
+              {
+                title: "Riwayat Transaksi",
+                desc: "Menampilkan riwayat pembayaran zakat, infak, dan sedekah.",
+              },
+              {
+                title: "Profil dan Pengaturan",
+                desc: "Pengelolaan data user dan preferensi aplikasi.",
+              },
+            ],
+          },
+          {
+            title: "UX Approach",
+            kind: "pairs",
+            items: [
+              {
+                label: "Jakob's Law",
+                text: "Menggunakan pola navigasi dan layout yang menyerupai aplikasi pembayaran digital yang sudah dikenal user.",
+              },
+              {
+                label: "Cognitive Load",
+                text: "Mengurangi beban kognitif dengan penyederhanaan informasi dan minim distraksi visual.",
+              },
+            ],
+          },
+          {
+            title: "Result & Evaluation",
+            kind: "text",
+            text: "Hasil evaluasi menunjukkan penerapan Jakob's Law memperoleh skor rata-rata 3,94 (kategori baik), sedangkan Cognitive Load memperoleh skor 4,25 (kategori sangat baik). Hal ini membuktikan bahwa desain mampu meningkatkan kenyamanan, efisiensi, dan keterlibatan pengguna.",
+          },
+        ],
+      },
+    },
+    contact: {
+      title: "Kontak",
+      introBefore:
+        "Ada tawaran kerja, proyek, atau sekadar mau menyapa? Kirim pesan lewat form di bawah, atau email langsung ke",
+      labels: { name: "Nama", email: "Email", subject: "Subjek", message: "Pesan" },
+      placeholders: {
+        name: "Nama lengkap",
+        email: "email@contoh.com",
+        subject: "Tentang apa?",
+        message: "Tulis pesan Anda di sini",
+      },
+      submit: "Kirim pesan",
+      sending: "Mengirim...",
+      success: "Terima kasih, pesan Anda telah terkirim.",
+      error: "Maaf, terjadi kesalahan saat mengirim pesan.",
+      errorCatch: "Gagal terkirim. Coba lagi nanti.",
+    },
+    footer: { email: "Email" },
+  },
+
+  en: {
+    nav: {
+      home: "Home",
+      portfolio: "Portfolio",
+      contact: "Contact",
+      homeLabel: "Home",
+    },
+    ui: {
+      themeDark: "Switch to dark theme",
+      themeLight: "Switch to light theme",
+      langGroup: "Choose language",
+      back: "Back to portfolio",
+      caseStudy: "Case study",
+      prototype: "Figma prototype",
+      viewAll: "View all work",
+      role: "Role",
+      platform: "Platform",
+      tools: "Tools",
+      designLink: "View design",
+    },
+    hero: {
+      kicker: "Portfolio · 2026",
+      sub: "IT Support & IT Asset Management · Information Systems Graduate",
+      specialties: "Helpdesk · Hardware & Software Troubleshooting · IT Inventory",
+      contact: "Get in touch",
+      cv: "Download CV",
+    },
+    facts: [
+      { label: "Location", value: "Jakarta, Indonesia" },
+      { label: "Availability", value: "Open to full-time roles" },
+      { label: "Focus", value: "IT support & IT asset management" },
+    ],
+    sections: {
+      about: "About",
+      skills: "Skills",
+      experience: "Experience",
+      education: "Education",
+      organisations: "Organisations",
+      certifications: "Certifications",
+      projects: "Projects",
+    },
+    about:
+      "Information Systems graduate from Universitas Gunadarma with a 3.73 GPA. My time in IT asset management at PT Bank Sinarmas Tbk and IT support at the DKI Jakarta provincial government shaped how I work: careful with inventory data, comfortable troubleshooting hardware and software for users, and used to documenting every job to procedure. I also hold BNSP, Oracle Database, SQL Server and Fundamental DBMS certifications, so I am at home with data and databases. I am open to IT support, helpdesk, technical support and IT asset management roles.",
+    skills: [
+      {
+        title: "IT support & operations",
+        items: [
+          "Hardware & software troubleshooting",
+          "IT asset & inventory management",
+          "Stock counts & data reconciliation",
+          "Google Workspace",
+        ],
+      },
+      {
+        title: "Design & UI/UX",
+        items: ["Figma", "Interactive prototyping", "Interface design", "Adobe Lightroom"],
+      },
+      { title: "Web", items: ["HTML", "CSS", "PHP", "Laravel"] },
+      {
+        title: "Databases",
+        items: ["MySQL", "SQL Server", "Oracle Database", "Fundamental DBMS"],
+      },
+    ],
+    experience: [
+      {
+        title: "IT Asset Management",
+        org: "PT Bank Sinarmas Tbk",
+        place: "Central Jakarta",
+        period: "Sep 2026 — Dec 2026",
+        type: "Internship",
+        duration: "4 months",
+        points: [
+          "Managed and categorised unused IT assets and verified warehouse stock.",
+          "Prepared equipment for disposal, including documentation and handover records in line with internal procedure.",
+          "Reconciled large inventory datasets against physical stock counts using Google Workspace.",
+        ],
+      },
+      {
+        title: "IT Support Officer",
+        org: "DKI Jakarta Provincial Government",
+        place: "Jakarta City Hall",
+        period: "Feb 2026 — May 2026",
+        type: "Internship",
+        duration: "4 months",
+        points: [
+          "Supported users in resolving basic hardware and software problems.",
+          "Ran first-line troubleshooting on user devices and office systems.",
+          "Helped with data entry and data processing for day-to-day operations.",
+        ],
+      },
+    ],
+    education: [
+      {
+        title: "Universitas Gunadarma",
+        detail: "Information Systems · GPA 3.73",
+        period: "2022 — 2026",
+      },
+      {
+        title: "SMA Negeri 23 Jakarta",
+        detail: "Social Sciences track",
+        period: "2019 — 2022",
+      },
+    ],
+    organisations: [
+      {
+        title: "Student Politics and Welfare Staff",
+        detail: "Student Executive Board (BEM) FIKTI, Universitas Gunadarma",
+        period: "2023 — 2024",
+      },
+      {
+        title: "Media Staff",
+        detail:
+          "General Election (PEMIRA), Student Executive Board FIKTI, Universitas Gunadarma",
+        period: "2024",
+      },
+      {
+        title: "Chair, Student Representative Council",
+        detail: "SMA Negeri 23 Jakarta",
+        period: "2019 — 2020",
+      },
+    ],
+    certifications: [
+      { name: "BNSP Competency Certification", detail: "Application Development Design" },
+      { name: "Oracle Database" },
+      { name: "SQL Server" },
+      { name: "Fundamental DBMS" },
+    ],
+    projectList: [
+      { key: "tokobunga", to: "/portofolio/tokobunga" },
+      { key: "homeevent", to: "/portofolio/homeevent" },
+      { key: "zakatinfak", to: "/portofolio/zakatinfak" },
+    ],
+    portfolio: {
+      title: "Portfolio",
+      intro:
+        "A set of UI/UX and web development projects from my degree, from research and interface design through to implementation.",
+      index: "Selected work",
+    },
+    projects: {
+      homeevent: {
+        name: "Home Event",
+        year: "2024",
+        type: "Academic Project",
+        tags: "UI/UX · Web Development",
+        overview:
+          "A web platform that helps organisers publish and promote events, with short articles and news so people can find nearby, relevant events in one place.",
+        role: "UI/UX Designer, Web Developer",
+        platform: "Web Application",
+        tools: "Figma, Laravel, MySQL",
+        prototype:
+          "https://www.figma.com/proto/GowtNzw6fpkx3dHAS5UEYP/PBW-Home-Event--Copy-?page-id=0%3A1&node-id=66-296",
+        intro:
+          "A web platform for publishing and promoting events, with short articles and news so people can find nearby, relevant events without hunting across several sites.",
+        sections: [
+          {
+            title: "Problem Statement",
+            kind: "list",
+            items: [
+              "Event information is scattered across many platforms",
+              "Finding events near you is hard",
+              "Community and small-scale events get little exposure",
+              "People have to open several sources for one event",
+            ],
+          },
+          {
+            title: "Solution",
+            kind: "text",
+            text: "Home Event is built as a single platform that brings event listings, articles and short news into one system. Visitors can find an event, read the supporting information and get the context they need before they go.",
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Event listing",
+                desc: "Events listed with the essentials: title, date, location and category.",
+              },
+              {
+                title: "Search and categories",
+                desc: "Search and filters that help people find the events that matter to them.",
+              },
+              {
+                title: "Event detail page",
+                desc: "A full page with the description, time, location and organiser details.",
+              },
+              {
+                title: "Articles and news",
+                desc: "Short articles and news around events to build awareness and engagement.",
+              },
+              {
+                title: "Event publishing",
+                desc: "Organisers can publish events and reach a wider audience.",
+              },
+            ],
+          },
+          {
+            title: "User Flow",
+            kind: "ordered",
+            items: [
+              "Open Home Event",
+              "Browse events or articles on the homepage",
+              "Search or pick a category",
+              "Open an event detail page",
+              "Get the full information about the event",
+            ],
+          },
+          {
+            title: "UX Considerations",
+            kind: "list",
+            items: [
+              "Layout follows the patterns people expect from event sites",
+              "Information is revealed in stages to keep cognitive load down",
+              "Visual hierarchy puts title, date and location first",
+              "Consistent design across events and articles",
+            ],
+          },
+          {
+            title: "Result & Impact",
+            kind: "text",
+            text: "Home Event helps people find events faster, gives community events more exposure, and keeps event information and news in one platform that is easy to use.",
+          },
+        ],
+      },
+      tokobunga: {
+        name: "Flower Shop Website",
+        year: "2024",
+        type: "Academic Project",
+        tags: "UI/UX · Database Systems",
+        overview:
+          "An interface design for a flower shop website focused on easy product browsing and clear product information.",
+        role: "UI/UX Designer",
+        platform: "Web Application",
+        tools: "Figma",
+        prototype:
+          "https://www.figma.com/proto/hrjijnIJpFQMB2ygiy4mL7/Tugas-SBD?page-id=0%3A1&node-id=65-33",
+        intro:
+          "An interface design for a flower shop website built around easy browsing and a simple purchase flow, borrowing online-shop patterns and adding delivery information for buyers who cannot visit the shop.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "Flowers are often bought at short notice: a gift, an occasion, an apology. Not every flower shop has a digital storefront that lets customers see the products, check the price and order quickly.",
+          },
+          {
+            title: "Problem Statement",
+            kind: "list",
+            items: [
+              "Buyers have to visit the shop or ask about each item over chat",
+              "Products are hard to browse visually",
+              "There is no tidy product listing like an online shop",
+              "Ordering is inconvenient",
+            ],
+          },
+          {
+            title: "Solution",
+            kind: "text",
+            text: "The site borrows the patterns of an online shop so it feels familiar. Products are presented visually and simply, with the information a buyer needs to choose without second-guessing.",
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Product listing",
+                desc: "Flower products shown as cards with photo, name and price.",
+              },
+              {
+                title: "Product detail",
+                desc: "A detail page with a short description, price and the extra information a buyer needs.",
+              },
+              {
+                title: "Categories and explore",
+                desc: "Grouped products so buyers can find the right flowers for the occasion.",
+              },
+              {
+                title: "Delivery information",
+                desc: "Delivery details for buyers who cannot come to the shop in person.",
+              },
+              {
+                title: "Simple checkout flow",
+                desc: "A short ordering flow that is easy to follow.",
+              },
+            ],
+          },
+          {
+            title: "User Flow",
+            kind: "ordered",
+            items: [
+              "Open the flower shop website",
+              "Browse the product list or pick a category",
+              "Open a product detail page",
+              "Place the order",
+              "The flowers are prepared and delivered",
+            ],
+          },
+          {
+            title: "Design Consideration",
+            kind: "list",
+            items: [
+              "Modelled on online-shop patterns so it feels familiar",
+              "Product photography leads the page",
+              "Minimal copy so decisions are quick",
+              "Simple, accessible navigation",
+            ],
+          },
+          {
+            title: "Result",
+            kind: "text",
+            text: "With this design, buyers can see the products, understand the price and order without friction. The site helps the shop reach more customers and makes buying more comfortable.",
+          },
+        ],
+      },
+      zakatinfak: {
+        name: "Zakat, Infaq and Sadaqah App",
+        year: "2025",
+        type: "Academic Project · Research",
+        tags: "UI/UX · Academic Research",
+        overview:
+          "A mobile app interface for zakat, infaq and sadaqah, designed with Jakob's Law and Cognitive Load theory for a simple, intuitive experience.",
+        role: "UI/UX Designer",
+        platform: "Mobile Application",
+        tools: "Figma, Heuristic Evaluation",
+        prototype:
+          "https://www.figma.com/proto/IPuvuPz1vy0BAlaVynkdYp/App-mobile-Zakat?page-id=0%3A1&node-id=159-218",
+        intro:
+          "A mobile interface for a zakat, infaq and sadaqah (ZIS) payment app, designed with Jakob's Law and Cognitive Load theory to make giving simple, intuitive and easy to use.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "Zakat, infaq and sadaqah are social practices in Islam that support community welfare. As giving has moved to apps, not every ZIS app has been designed with the user's comfort and ease in mind.",
+          },
+          {
+            title: "Problem Statement",
+            kind: "list",
+            items: [
+              "ZIS apps tend to be complex and confusing",
+              "Users struggle to follow the payment flow",
+              "Too much information on a single screen",
+              "Inconsistent with the apps people already know",
+            ],
+          },
+          {
+            title: "Objective",
+            kind: "text",
+            text: "Design a ZIS app interface that is simple, intuitive and easy to use by applying Jakob's Law and Cognitive Load theory, so users can fulfil their zakat, infaq and sadaqah efficiently without extra cognitive burden.",
+          },
+          {
+            title: "Design Solution",
+            kind: "list",
+            items: [
+              "Adopt patterns users already know",
+              "Simplify the interface and the payment flow",
+              "Reveal information in stages",
+              "Remove irrelevant visual elements",
+            ],
+          },
+          {
+            title: "Core Features",
+            kind: "features",
+            items: [
+              {
+                title: "Zakat payment",
+                desc: "Zakat mal and zakat fitrah payments with a clear, simple flow.",
+              },
+              {
+                title: "Infaq and sadaqah",
+                desc: "Give infaq and sadaqah with flexible amounts.",
+              },
+              {
+                title: "Zakat calculator",
+                desc: "Works out the zakat owed automatically.",
+              },
+              {
+                title: "Transaction history",
+                desc: "A record of zakat, infaq and sadaqah payments.",
+              },
+              {
+                title: "Profile and settings",
+                desc: "Manage account details and app preferences.",
+              },
+            ],
+          },
+          {
+            title: "UX Approach",
+            kind: "pairs",
+            items: [
+              {
+                label: "Jakob's Law",
+                text: "Navigation and layout follow the digital payment apps people already use.",
+              },
+              {
+                label: "Cognitive Load",
+                text: "Less information per screen and fewer visual distractions.",
+              },
+            ],
+          },
+          {
+            title: "Result & Evaluation",
+            kind: "text",
+            text: "Evaluation scored Jakob's Law at 3.94 on average (good) and Cognitive Load at 4.25 (very good), showing the design improved comfort, efficiency and engagement.",
+          },
+        ],
+      },
+    },
+    contact: {
+      title: "Contact",
+      introBefore:
+        "Have a role, a project, or just want to say hello? Send a message below, or email me directly at",
+      labels: { name: "Name", email: "Email", subject: "Subject", message: "Message" },
+      placeholders: {
+        name: "Full name",
+        email: "email@example.com",
+        subject: "What is it about?",
+        message: "Write your message here",
+      },
+      submit: "Send message",
+      sending: "Sending...",
+      success: "Thanks, your message has been sent.",
+      error: "Sorry, something went wrong while sending.",
+      errorCatch: "Could not send. Please try again later.",
+    },
+    footer: { email: "Email" },
+  },
+};
+
+export const languages = [
+  { code: "id", short: "ID", label: "Indonesia" },
+  { code: "en", short: "EN", label: "English" },
+];
