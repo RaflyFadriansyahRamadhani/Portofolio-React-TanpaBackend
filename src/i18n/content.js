@@ -177,6 +177,7 @@ export const content = {
     projectList: [
       { key: "londry", to: "/portofolio/londry" },
       { key: "expiry", to: "/portofolio/expiry" },
+      { key: "novagrade", to: "/portofolio/novagrade" },
       { key: "tokobunga", to: "/portofolio/tokobunga" },
       { key: "homeevent", to: "/portofolio/homeevent" },
       { key: "zakatinfak", to: "/portofolio/zakatinfak" },
@@ -188,6 +189,91 @@ export const content = {
       index: "Karya terpilih",
     },
     projects: {
+      novagrade: {
+        name: "NovaGrade",
+        year: "2026",
+        type: "Proyek Sertifikasi · Aplikasi Web",
+        tags: "Web Development · Sistem Informasi",
+        overview:
+          "Sistem informasi nilai sekolah: siswa mengecek nilainya sendiri lewat NIS, admin mengurus data master dan ploting kurikulum, guru menginput dan memvalidasi nilai.",
+        role: "Developer",
+        platform: "Aplikasi Web",
+        tools: "Laravel 13, PHP, SQLite, Bootstrap 5",
+        repo: "https://github.com/RaflyFadriansyahRamadhani/Novagrade",
+        note: "Tampilannya diambil dari aplikasi yang benar-benar berjalan, dengan data dari seeder: satu admin, dua guru, enam siswa, dan tujuh belas baris nilai.",
+        intro:
+          "Aplikasi web Laravel untuk mengelola nilai siswa sekolah menengah. Halaman depan terbuka tanpa login: siswa memasukkan NIS dan melihat daftar nilainya yang sudah divalidasi, lengkap dengan nilai akhir dan status kelulusan. Di belakangnya admin mengurus data master dan ploting kurikulum, sementara guru menginput nilai satu kelas sekaligus lalu memvalidasinya.",
+        sections: [
+          {
+            title: "Latar Belakang",
+            kind: "text",
+            text: "Nilai di sekolah biasanya berpindah lewat buku leger dan file Excel yang dipegang tiap guru. Rekapnya baru digabung di akhir semester, dan siswa tahu hasilnya hanya kalau bertanya ke wali kelas. NovaGrade menyatukan tiga pekerjaan itu di satu tempat: mencatat komponen nilai, menghitung nilai akhir, dan membuka hasil yang sudah divalidasi untuk siswa.",
+          },
+          {
+            title: "Masalah",
+            kind: "list",
+            items: [
+              "Rekap nilai tersebar di banyak file, rawan salah salin saat digabung",
+              "Nilai akhir dihitung manual, jadi hasilnya bisa beda antar guru",
+              "Siswa tidak bisa mengecek nilainya sendiri tanpa bertanya",
+              "Data master kelas, guru, siswa, dan mata pelajaran tidak punya satu sumber",
+              "Nilai yang belum divalidasi berisiko terbaca siswa seolah sudah final",
+            ],
+          },
+          {
+            title: "Dua Sisi Aplikasi",
+            kind: "features",
+            items: [
+              {
+                title: "Halaman publik",
+                desc: "Tanpa login. Siswa memasukkan NIS dan melihat nilai tugas, UTS, UAS, nilai akhir, dan status Lulus atau Tidak Lulus untuk tiap mata pelajaran. Hanya nilai yang sudah divalidasi guru yang muncul, dan NIS yang tidak terdaftar mendapat pesan yang jelas.",
+              },
+              {
+                title: "Dashboard admin",
+                desc: "CRUD kelas, guru, siswa, dan mata pelajaran, plus ploting kurikulum yang menentukan guru pengampu tiap mata pelajaran di tiap kelas. Admin juga melihat rekap seluruh nilai, memvalidasi baris yang masih pending, dan menghapus nilai yang salah input.",
+              },
+              {
+                title: "Dashboard guru",
+                desc: "Guru melihat ploting mengajar dan daftar siswa per kelas yang diampu, lalu menginput nilai satu kelas sekaligus untuk satu mata pelajaran: tugas, UTS, dan UAS dalam satu form.",
+              },
+            ],
+          },
+          {
+            title: "Aturan Nilai",
+            kind: "pairs",
+            items: [
+              {
+                label: "Nilai akhir",
+                text: "30% tugas + 30% UTS + 40% UAS, satu angka desimal.",
+              },
+              {
+                label: "Kelulusan",
+                text: "Lulus kalau nilai akhirnya minimal 70.",
+              },
+              {
+                label: "Komponen",
+                text: "Masing-masing dibatasi 0 sampai 100 lewat validasi di controller, jadi angka di luar rentang ditolak sebelum masuk database.",
+              },
+            ],
+          },
+          {
+            title: "Struktur Data",
+            kind: "text",
+            text: "Skemanya dinormalkan. Tabel kelas_mapel jadi tempat ploting: satu mata pelajaran di satu kelas diampu satu guru, dan kombinasi kelas + mapel dibatasi unik supaya mapel yang sama tidak bisa diplot dua kali di kelas yang sama. Tabel nilai menyimpan satu baris per siswa per ploting, unik di pasangan siswa dan kelas_mapel, jadi nilai ganda tidak bisa masuk walaupun ada dua request bersamaan. Kolom nilai_akhir dan status tidak ada di tabel nilai: keduanya dihitung di model Nilai dari nilai_tugas, nilai_uts, dan nilai_uas, sehingga tidak ada data turunan yang bisa berbeda dari komponen aslinya.",
+          },
+          {
+            title: "Yang Dirapikan",
+            kind: "list",
+            items: [
+              "Nama file migration dan method down() disamakan dengan nama tabel sebenarnya, jadi migrate:rollback tidak error lagi",
+              "Model memakai nama class PSR-4; file duplikat yang bentrok di filesystem case-sensitive dihapus",
+              "Constraint unik ditambahkan di kelas_mapel (kelas, mapel) dan nilai (siswa, kelas_mapel)",
+              "Kolom nilai_akhir dan status dihapus dari tabel nilai karena turunan dari kolom lain",
+              "Scaffolding Vite dan Tailwind dihapus karena tampilan memakai Bootstrap dari CDN, jadi tidak perlu npm install",
+            ],
+          },
+        ],
+      },
       expiry: {
         name: "Expiry Date Detection",
         year: "2026",
@@ -809,6 +895,7 @@ export const content = {
     projectList: [
       { key: "londry", to: "/portofolio/londry" },
       { key: "expiry", to: "/portofolio/expiry" },
+      { key: "novagrade", to: "/portofolio/novagrade" },
       { key: "tokobunga", to: "/portofolio/tokobunga" },
       { key: "homeevent", to: "/portofolio/homeevent" },
       { key: "zakatinfak", to: "/portofolio/zakatinfak" },
@@ -820,6 +907,91 @@ export const content = {
       index: "Selected work",
     },
     projects: {
+      novagrade: {
+        name: "NovaGrade",
+        year: "2026",
+        type: "Certification Project · Web Application",
+        tags: "Web Development · Information Systems",
+        overview:
+          "A school grade system: students check their own grades with their student ID, admins keep the master data, and teachers enter and validate grades.",
+        role: "Developer",
+        platform: "Web Application",
+        tools: "Laravel 13, PHP, SQLite, Bootstrap 5",
+        repo: "https://github.com/RaflyFadriansyahRamadhani/Novagrade",
+        note: "The screens come from the app actually running, with the seeder data: one admin, two teachers, six students, and seventeen grade rows.",
+        intro:
+          "A Laravel web app for managing grades at a secondary school. The front page is open without a login: a student enters their student number and sees the grades their teacher has validated, with the final score and pass status. Behind it, admins keep the master data and the curriculum mapping, while teachers enter a whole class worth of grades and then validate them.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "School grades usually move through a paper ledger and an Excel file per teacher. The recap is only merged at the end of term, and students learn their result by asking their homeroom teacher. NovaGrade puts those three jobs in one place: recording the grade components, computing the final score, and opening the validated result to students.",
+          },
+          {
+            title: "Problem",
+            kind: "list",
+            items: [
+              "Grade recaps are spread over many files and easy to mistype when merged",
+              "Final scores are computed by hand, so two teachers can get different numbers",
+              "Students cannot check their own grades without asking",
+              "Class, teacher, student and subject data has no single source",
+              "Grades that have not been validated risk reading as final to students",
+            ],
+          },
+          {
+            title: "Two Sides",
+            kind: "features",
+            items: [
+              {
+                title: "Public page",
+                desc: "No login. A student enters their student number and sees assignments, midterm, final exam, the computed final score, and a pass or fail status for each subject. Only grades a teacher has validated appear, and an unknown number gets a clear message.",
+              },
+              {
+                title: "Admin dashboard",
+                desc: "Create, edit and delete classes, teachers, students and subjects, plus the curriculum mapping that assigns one teacher to each subject in each class. Admins also see the full grade recap, validate rows that are still pending, and delete a row that was entered wrongly.",
+              },
+              {
+                title: "Teacher dashboard",
+                desc: "A teacher sees their teaching assignments and the students in each class they hold, then enters grades for one class at a time in a single form: assignments, midterm, and final exam.",
+              },
+            ],
+          },
+          {
+            title: "Grade Rules",
+            kind: "pairs",
+            items: [
+              {
+                label: "Final score",
+                text: "30% assignments + 30% midterm + 40% final exam, to one decimal place.",
+              },
+              {
+                label: "Pass mark",
+                text: "A student passes when the final score is at least 70.",
+              },
+              {
+                label: "Components",
+                text: "Each one is limited to 0 to 100 by validation in the controller, so an out-of-range number is rejected before it reaches the database.",
+              },
+            ],
+          },
+          {
+            title: "Data Structure",
+            kind: "text",
+            text: "The schema is normalised. The kelas_mapel table is the curriculum mapping: one subject in one class is taught by one teacher, and the class plus subject pair is unique so the same subject cannot be mapped twice into the same class. The grade table holds one row per student per mapping, unique on the student and mapping pair, so a duplicate grade cannot slip in even from two requests at once. The final score and status are not columns on the grade table: both are computed in the Nilai model from the assignment, midterm and final exam components, so there is no derived value that can drift from the numbers it came from.",
+          },
+          {
+            title: "What I Cleaned Up",
+            kind: "list",
+            items: [
+              "Migration file names and down() methods match the real table names, so migrate:rollback no longer errors",
+              "Models use PSR-4 class names; the duplicate files that collided on a case-sensitive filesystem are gone",
+              "Unique constraints on kelas_mapel (class, subject) and nilai (student, mapping)",
+              "The final score and status columns were dropped from the grade table because they are derived from other columns",
+              "The Vite and Tailwind scaffolding was removed since the views use Bootstrap from a CDN, so no npm install is needed",
+            ],
+          },
+        ],
+      },
       expiry: {
         name: "Expiry Date Detection",
         year: "2026",

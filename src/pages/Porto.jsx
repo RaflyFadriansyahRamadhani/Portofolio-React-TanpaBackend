@@ -6,6 +6,7 @@ import {
   formattedZis,
   formattedLondry,
   formattedExpiry,
+  formattedNovagrade,
 } from "../utils/Loadimg";
 import { useLang } from "../i18n/LanguageContext";
 
@@ -21,6 +22,12 @@ const images = {
     formattedExpiry["Sampel 2"],
     formattedExpiry["Sampel 3"],
     formattedExpiry["Sampel 4"],
+  ],
+  novagrade: [
+    formattedNovagrade["Cek Nilai"],
+    formattedNovagrade["Dashboard Admin"],
+    formattedNovagrade["Input Nilai"],
+    formattedNovagrade["Validasi Nilai"],
   ],
   homeevent: [formattedHo["home1"], formattedHo["Aboutus"], formattedHo["category"]],
   tokobunga: [
