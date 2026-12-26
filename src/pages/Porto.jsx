@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { formattedHo, formattedTokobunga, formattedZis, formattedLondry } from "../utils/Loadimg";
+import {
+  formattedHo,
+  formattedTokobunga,
+  formattedZis,
+  formattedLondry,
+  formattedExpiry,
+} from "../utils/Loadimg";
 import { useLang } from "../i18n/LanguageContext";
 
 const images = {
@@ -9,6 +15,12 @@ const images = {
     formattedLondry["Dashboard"],
     formattedLondry["Lacak Pesanan"],
     formattedLondry["Login Admin"],
+  ],
+  expiry: [
+    formattedExpiry["Sampel 1"],
+    formattedExpiry["Sampel 2"],
+    formattedExpiry["Sampel 3"],
+    formattedExpiry["Sampel 4"],
   ],
   homeevent: [formattedHo["home1"], formattedHo["Aboutus"], formattedHo["category"]],
   tokobunga: [
@@ -138,14 +150,16 @@ export default function Porto() {
                     <Link to={entry.to} className="u-link font-medium text-accent">
                       {t.ui.caseStudy}
                     </Link>
-                    <a
-                      href={project.prototype}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="u-link text-muted"
-                    >
-                      {project.prototypeLabel ?? t.ui.prototype}
-                    </a>
+                    {project.prototype && (
+                      <a
+                        href={project.prototype}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="u-link text-muted"
+                      >
+                        {project.prototypeLabel ?? t.ui.prototype}
+                      </a>
+                    )}
                     {project.repo && (
                       <a
                         href={project.repo}

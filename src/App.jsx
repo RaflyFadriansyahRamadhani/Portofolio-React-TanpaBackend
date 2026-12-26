@@ -9,6 +9,7 @@ import Homeevent from "./pages/portofolio/Homeevent";
 import Tokobunga from "./pages/portofolio/Tokobunga";
 import Zakatinfak from "./pages/portofolio/Zakatinfak";
 import Londry from "./pages/portofolio/Londry";
+import Expiry from "./pages/portofolio/Expiry";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
             <Route path="/portofolio/tokobunga" element={<Tokobunga />} />
             <Route path="/portofolio/zakatinfak" element={<Zakatinfak />} />
             <Route path="/portofolio/londry" element={<Londry />} />
+            <Route path="/portofolio/expiry" element={<Expiry />} />
           </Routes>
         </main>
 

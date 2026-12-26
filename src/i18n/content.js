@@ -176,6 +176,7 @@ export const content = {
     ],
     projectList: [
       { key: "londry", to: "/portofolio/londry" },
+      { key: "expiry", to: "/portofolio/expiry" },
       { key: "tokobunga", to: "/portofolio/tokobunga" },
       { key: "homeevent", to: "/portofolio/homeevent" },
       { key: "zakatinfak", to: "/portofolio/zakatinfak" },
@@ -187,6 +188,66 @@ export const content = {
       index: "Karya terpilih",
     },
     projects: {
+      expiry: {
+        name: "Expiry Date Detection",
+        year: "2026",
+        type: "Proyek Pribadi · Penelitian",
+        tags: "Computer Vision · OCR",
+        overview:
+          "Notebook penelitian untuk membaca tanggal kedaluwarsa dari foto kemasan: area tanggal dideteksi dulu, lalu tiga belas variasi praproses dibaca OCR satu per satu.",
+        role: "Peneliti, Developer",
+        platform: "Notebook (Google Colab)",
+        tools: "Python, OpenCV, EasyOCR, Roboflow",
+        repo: "https://github.com/RaflyFadriansyahRamadhani/expiry-date-detection",
+        note: "Isinya notebook dan enam contoh foto dari dataset; hasil ujinya per gambar, belum ada angka akurasi keseluruhan.",
+        intro:
+          "Tanggal kedaluwarsa di kemasan jarang tercetak rapi. Biasanya dot matrix, kontrasnya rendah, mengkilap karena plastik atau kaleng, dan mengikuti permukaan yang melengkung. Notebook ini mencoba membaca tanggal itu dari foto biasa, lalu memutuskan statusnya: kedaluwarsa, segera kedaluwarsa, atau masih aman.",
+        sections: [
+          {
+            title: "Latar Belakang",
+            kind: "text",
+            text: "Membaca satu tanggal dari foto terdengar seperti pekerjaan OCR biasa, sampai fotonya benar-benar diambil: cetakan titik-titik menyatu, bayangan lampu toko memantul di kaleng, dan tanggalnya melengkung mengikuti bentuk kemasan. Satu kali OCR hampir selalu gagal, jadi pendekatannya dibuat berlapis.",
+          },
+          {
+            title: "Masalah",
+            kind: "list",
+            items: [
+              "Cetakan dot matrix membuat huruf dan angka menyatu",
+              "Kaleng dan plastik memantulkan cahaya, kontrasnya berubah-ubah",
+              "Tanggal ikut melengkung di permukaan kemasan",
+              "Format tanggal campur: nama bulan Indonesia atau Inggris, dan bentuk angka seperti dd/mm/yy",
+            ],
+          },
+          {
+            title: "Cara Kerja",
+            kind: "ordered",
+            items: [
+              "Foto dikirim ke workflow object detection Roboflow untuk mendapat kotak area tanggal.",
+              "Area itu dipotong, dilebarkan, diberi padding putih, dan lebarnya dinormalkan sekitar 800 px.",
+              "Tiga belas varian praproses dibuat dari potongan yang sama: CLAHE dan Otsu, erode untuk menyatukan dot matrix, blur, threshold adaptif di kanal LAB, tophat, unsharp masking, dan lainnya.",
+              "Setiap varian dibaca EasyOCR dengan bahasa Inggris dan Indonesia.",
+              "Teks hasil OCR dibersihkan dengan regex, lalu dicocokkan ke nama bulan dengan toleransi salah ketik, dan ke pola angka seperti dd/mm/yy.",
+              "Tanggal paling masuk akal dibandingkan dengan hari ini, lalu keluar status Kedaluwarsa, Segera Kedaluwarsa, atau Aman.",
+              "Satu baris hasil per gambar masuk ke CSV, plus gambar debug tiap tahap.",
+            ],
+          },
+          {
+            title: "Hasil",
+            kind: "text",
+            text: "Pada foto kemasan asli, pipeline membaca tanggal seperti 31 JUL 2026, 16 APR 2027, 18-05-2027, 06-05-2027, dan 02-02-2027 dengan benar. Kegagalannya juga dicatat: satu foto terbaca 01-05-2027 dari teks 18.05-2027, dan satu foto berakhir gagal dibaca setelah ketiga belas varian dicoba.",
+          },
+          {
+            title: "Batasan",
+            kind: "list",
+            items: [
+              "Belum ada set evaluasi dan belum ada angka akurasi; yang dilaporkan hasil per gambar",
+              "Satu gambar butuh 24 sampai 78 detik karena ketiga belas varian dijalankan berurutan",
+              "Tahap deteksi bergantung pada API Roboflow",
+              "Masih berupa notebook penelitian, belum aplikasi",
+            ],
+          },
+        ],
+      },
       londry: {
         name: "Londry Janjiw",
         year: "2026",
@@ -747,6 +808,7 @@ export const content = {
     ],
     projectList: [
       { key: "londry", to: "/portofolio/londry" },
+      { key: "expiry", to: "/portofolio/expiry" },
       { key: "tokobunga", to: "/portofolio/tokobunga" },
       { key: "homeevent", to: "/portofolio/homeevent" },
       { key: "zakatinfak", to: "/portofolio/zakatinfak" },
@@ -758,6 +820,66 @@ export const content = {
       index: "Selected work",
     },
     projects: {
+      expiry: {
+        name: "Expiry Date Detection",
+        year: "2026",
+        type: "Personal Project · Research",
+        tags: "Computer Vision · OCR",
+        overview:
+          "A research notebook that reads the expiry date from a photo of a package: the date region is detected first, then thirteen preprocessing variants are OCR'd one by one.",
+        role: "Researcher, Developer",
+        platform: "Notebook (Google Colab)",
+        tools: "Python, OpenCV, EasyOCR, Roboflow",
+        repo: "https://github.com/RaflyFadriansyahRamadhani/expiry-date-detection",
+        note: "It holds the notebook and six sample photos from the dataset; results are per image, with no overall accuracy figure yet.",
+        intro:
+          "Expiry dates on packaging are rarely printed cleanly. They are usually dot-matrix, low contrast, glossy on plastic or metal, and printed across a curved surface. This notebook tries to read that date from an ordinary photo and decide its status: expired, expiring soon, or still safe.",
+        sections: [
+          {
+            title: "Background",
+            kind: "text",
+            text: "Reading one date from a photo sounds like ordinary OCR until the photo is actually taken: dot-matrix print merges together, shop lighting reflects off the can, and the date curves with the packaging. A single OCR pass almost always fails, so the approach is layered.",
+          },
+          {
+            title: "Problem",
+            kind: "list",
+            items: [
+              "Dot-matrix printing makes letters and digits merge",
+              "Cans and plastic reflect light, so contrast keeps changing",
+              "The date curves across the surface of the package",
+              "Date formats are mixed: Indonesian or English month names, and numeric forms like dd/mm/yy",
+            ],
+          },
+          {
+            title: "How It Works",
+            kind: "ordered",
+            items: [
+              "The photo goes to a Roboflow object-detection workflow to get a box around the date.",
+              "The region is cropped, widened, padded with white, and normalised to roughly 800 px wide.",
+              "Thirteen preprocessing variants are built from that crop: CLAHE and Otsu, erode to merge dot-matrix, blur, adaptive threshold on the LAB channels, tophat, unsharp masking, and others.",
+              "Each variant is read with EasyOCR in English and Indonesian.",
+              "The OCR text is cleaned with regexes, matched against month names with a typo tolerance, and against numeric patterns like dd/mm/yy.",
+              "The most plausible date is compared with today, producing Expired, Expiring Soon, or Safe.",
+              "One row per image goes into a CSV, plus debug images for each stage.",
+            ],
+          },
+          {
+            title: "Results",
+            kind: "text",
+            text: "On real package photos the pipeline read dates such as 31 JUL 2026, 16 APR 2027, 18-05-2027, 06-05-2027 and 02-02-2027 correctly. The failures are recorded too: one photo was read as 01-05-2027 from the text 18.05-2027, and one photo ended as unreadable after all thirteen variants.",
+          },
+          {
+            title: "Limits",
+            kind: "list",
+            items: [
+              "No evaluation set and no accuracy figure; results are reported per image",
+              "One image takes 24 to 78 seconds because the thirteen variants run in sequence",
+              "The detection step depends on the Roboflow API",
+              "Still a research notebook, not an application",
+            ],
+          },
+        ],
+      },
       londry: {
         name: "Londry Janjiw",
         year: "2026",

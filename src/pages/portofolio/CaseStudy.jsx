@@ -103,15 +103,17 @@ export default function CaseStudy({ project }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-8">
-        <a
-          href={project.prototype}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="u-focus inline-flex items-center gap-2 bg-accent px-5 py-3 text-[13px] font-medium tracking-wide text-accent-ink transition-colors duration-200 ease-out hover:bg-accent-hover"
-        >
-          {project.linkLabel ?? t.ui.designLink}
-          <span aria-hidden="true">→</span>
-        </a>
+        {project.prototype && (
+          <a
+            href={project.prototype}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="u-focus inline-flex items-center gap-2 bg-accent px-5 py-3 text-[13px] font-medium tracking-wide text-accent-ink transition-colors duration-200 ease-out hover:bg-accent-hover"
+          >
+            {project.linkLabel ?? t.ui.designLink}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
         {project.repo && (
           <a
             href={project.repo}
