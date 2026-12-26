@@ -18,6 +18,7 @@ export const content = {
       platform: "Platform",
       tools: "Tools",
       designLink: "Lihat desain",
+      certificate: "Lihat sertifikat",
     },
     hero: {
       kicker: "Portofolio · 2026",
@@ -121,10 +122,41 @@ export const content = {
       },
     ],
     certifications: [
-      { name: "Sertifikasi Kompetensi BNSP", detail: "Application Development Design" },
-      { name: "Oracle Database" },
-      { name: "SQL Server" },
-      { name: "Fundamental DBMS" },
+      {
+        name: "Application Implementation and Development",
+        detail: "Universitas Gunadarma · Jun 2026",
+        file: "/certifications/application-implementation-and-development.pdf",
+      },
+      {
+        name: "Application Development Design",
+        detail: "Universitas Gunadarma · Sep 2025",
+        file: "/certifications/application-development-design.pdf",
+      },
+      {
+        name: "SQL Server for Intermediate",
+        detail: "Universitas Gunadarma · Agt 2025",
+        file: "/certifications/sql-server-for-intermediate.pdf",
+      },
+      {
+        name: "Oracle for Intermediate",
+        detail: "Universitas Gunadarma · Feb 2025",
+        file: "/certifications/oracle-for-intermediate.pdf",
+      },
+      {
+        name: "SQL Server for Beginner",
+        detail: "Universitas Gunadarma · Agt 2024",
+        file: "/certifications/sql-server-for-beginner.pdf",
+      },
+      {
+        name: "Oracle for Beginner",
+        detail: "Universitas Gunadarma · Feb 2024",
+        file: "/certifications/oracle-for-beginner.pdf",
+      },
+      {
+        name: "FUNDAMENTAL ERP",
+        detail: "Universitas Gunadarma · Agt 2023",
+        file: "/certifications/fundamental-erp.pdf",
+      },
     ],
     projectList: [
       { key: "londry", to: "/portofolio/londry" },
@@ -539,6 +571,7 @@ export const content = {
       platform: "Platform",
       tools: "Tools",
       designLink: "View design",
+      certificate: "View certificate",
     },
     hero: {
       kicker: "Portfolio · 2026",
@@ -642,10 +675,41 @@ export const content = {
       },
     ],
     certifications: [
-      { name: "BNSP Competency Certification", detail: "Application Development Design" },
-      { name: "Oracle Database" },
-      { name: "SQL Server" },
-      { name: "Fundamental DBMS" },
+      {
+        name: "Application Implementation and Development",
+        detail: "Gunadarma University · Jun 2026",
+        file: "/certifications/application-implementation-and-development.pdf",
+      },
+      {
+        name: "Application Development Design",
+        detail: "Gunadarma University · Sep 2025",
+        file: "/certifications/application-development-design.pdf",
+      },
+      {
+        name: "SQL Server for Intermediate",
+        detail: "Gunadarma University · Aug 2025",
+        file: "/certifications/sql-server-for-intermediate.pdf",
+      },
+      {
+        name: "Oracle for Intermediate",
+        detail: "Gunadarma University · Feb 2025",
+        file: "/certifications/oracle-for-intermediate.pdf",
+      },
+      {
+        name: "SQL Server for Beginner",
+        detail: "Gunadarma University · Aug 2024",
+        file: "/certifications/sql-server-for-beginner.pdf",
+      },
+      {
+        name: "Oracle for Beginner",
+        detail: "Gunadarma University · Feb 2024",
+        file: "/certifications/oracle-for-beginner.pdf",
+      },
+      {
+        name: "FUNDAMENTAL ERP",
+        detail: "Gunadarma University · Aug 2023",
+        file: "/certifications/fundamental-erp.pdf",
+      },
     ],
     projectList: [
       { key: "londry", to: "/portofolio/londry" },

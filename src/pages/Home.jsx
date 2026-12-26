@@ -237,6 +237,16 @@ export default function Home() {
               {cert.detail && (
                 <p className="mt-0.5 text-sm text-muted">{cert.detail}</p>
               )}
+              {cert.file && (
+                <a
+                  href={cert.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="u-link mt-1 inline-block text-[13px] font-medium text-accent"
+                >
+                  {t.ui.certificate}
+                </a>
+              )}
             </li>
           ))}
         </ul>
