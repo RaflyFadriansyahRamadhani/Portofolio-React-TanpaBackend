@@ -54,6 +54,12 @@ function App() {
         </div>
 
         <AppFoother />
+
+        {/* Ruang untuk tab bar ponsel supaya isi paling bawah tidak tertutup. */}
+        <div
+          aria-hidden="true"
+          className="h-[calc(56px+env(safe-area-inset-bottom))] sm:hidden"
+        />
       </div>
     </Router>
   );

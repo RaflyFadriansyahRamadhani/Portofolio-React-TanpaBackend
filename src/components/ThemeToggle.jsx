@@ -72,7 +72,7 @@ export default function ThemeToggle() {
       aria-pressed={isDark}
       aria-label={isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
       title={isDark ? "Tema terang" : "Tema gelap"}
-      className="u-focus flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 ease-out hover:border-accent hover:text-accent"
+      className="u-focus flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--nav-line)] text-muted transition-colors duration-200 ease-out hover:border-accent hover:text-accent"
     >
       {isDark ? <SunIcon /> : <MoonIcon />}
     </button>

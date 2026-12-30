@@ -146,6 +146,52 @@ function Cloud({
   );
 }
 
+// Efek timbul (emboss). Motif digambar tiga kali: dua salinan berupa siluet
+// penuh yang digeser sedikit ke arah berlawanan, satu berwarna terang di sisi
+// yang kena cahaya dan satu gelap di sisi bayangan, lalu motif aslinya
+// menutup di atasnya. Yang kelihatan cuma sepotong tipis di tepi tiap awan,
+// tapi itu yang bikin motifnya terasa terangkat dari halaman.
+//
+// Semuanya path SVG biasa: tanpa filter, tanpa blend mode, tanpa animasi
+// tambahan. Justru itu yang bikin aman di Safari dan iPhone, karena tidak
+// bergantung pada fitur yang bisa diam-diam tidak jalan di WebKit.
+const GESER_TIMBUL = 2.4;
+
+function Timbul({ clipId, ...props }) {
+  const d = props.d || CLOUD;
+  const geser = (x, y) => `translate(${x * GESER_TIMBUL} ${y * GESER_TIMBUL})`;
+  return (
+    <>
+      {/* Bayangan di luar tepi, ke arah kanan bawah */}
+      <path d={d} fill="var(--batik-timbul-gelap)" transform={geser(1, 1)} />
+      {/* Cahaya di luar tepi, ke arah kiri atas */}
+      <path d={d} fill="var(--batik-timbul-terang)" transform={geser(-1, -1)} />
+      <Cloud clipId={clipId} {...props} />
+      {/* Garis tipis di dalam tepi: sisi yang menjauh dari cahaya jadi gelap,
+          sisi yang menghadap cahaya jadi terang. Ini yang bikin motifnya
+          kebaca sebagai relief, bukan cuma punya bayangan. */}
+      <g clipPath={`url(#${clipId})`}>
+        <path
+          d={d}
+          fill="none"
+          stroke="var(--batik-timbul-gelap)"
+          strokeWidth="3.2"
+          strokeLinejoin="round"
+          transform={geser(1, 1)}
+        />
+        <path
+          d={d}
+          fill="none"
+          stroke="var(--batik-timbul-terang)"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+          transform={geser(-1, -1)}
+        />
+      </g>
+    </>
+  );
+}
+
 // Pita motif bisa digeser ke kiri terus-menerus. Ubinnya disusun dua kali
 // selebar satu putaran, lalu jalurnya digeser tepat satu putaran oleh CSS,
 // jadi ujung dan pangkalnya bertemu tanpa sambungan kelihatan.
@@ -175,10 +221,10 @@ export default function BatikMotif({
         <defs>
           <pattern id={base} width="236" height="64" patternUnits="userSpaceOnUse">
             <g transform="translate(8 5) scale(0.6)">
-              <Cloud clipId={cid(0)} lines={4} step={8} weight={3} gold={false} />
+              <Timbul clipId={cid(0)} lines={4} step={8} weight={3} gold={false} />
             </g>
             <g transform="translate(236 5) scale(0.6)">
-              <Cloud clipId={cid(1)} d={CLOUD_M} lines={4} step={8} weight={3} gold={false} />
+              <Timbul clipId={cid(1)} d={CLOUD_M} lines={4} step={8} weight={3} gold={false} />
             </g>
           </pattern>
         </defs>
@@ -201,7 +247,7 @@ export default function BatikMotif({
               key={i}
               transform={`translate(${i * LEBAR_UBIN_STRIP + 8} 4) scale(0.88)`}
             >
-              <Cloud clipId={cid(i)} d={i % 2 ? CLOUD_M : CLOUD} />
+              <Timbul clipId={cid(i)} d={i % 2 ? CLOUD_M : CLOUD} />
             </g>
           ))}
         </g>
@@ -216,13 +262,13 @@ export default function BatikMotif({
         <defs>
           <pattern id={base} width="1080" height="760" patternUnits="userSpaceOnUse">
             <g transform="translate(20 40) scale(2.3)">
-              <Cloud clipId={cid(0)} gold={false} />
+              <Timbul clipId={cid(0)} gold={false} />
             </g>
             <g transform="translate(1060 300) scale(2.1)">
-              <Cloud clipId={cid(1)} d={CLOUD_M} gold={false} />
+              <Timbul clipId={cid(1)} d={CLOUD_M} gold={false} />
             </g>
             <g transform="translate(210 560) scale(2.2)">
-              <Cloud clipId={cid(2)} gold={false} />
+              <Timbul clipId={cid(2)} gold={false} />
             </g>
           </pattern>
         </defs>
@@ -248,13 +294,13 @@ export default function BatikMotif({
         </defs>
         <g clipPath={`url(#${cid(9)})`}>
           <g transform="translate(30 40) scale(1.9)">
-            <Cloud clipId={cid(0)} />
+            <Timbul clipId={cid(0)} />
           </g>
           <g transform="translate(330 -20) scale(1.35)">
-            <Cloud clipId={cid(1)} />
+            <Timbul clipId={cid(1)} />
           </g>
           <g transform="translate(180 190) scale(1.6)">
-            <Cloud clipId={cid(2)} />
+            <Timbul clipId={cid(2)} />
           </g>
         </g>
       </svg>

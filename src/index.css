@@ -25,6 +25,14 @@
   --batik-4: #5f8bdd;
   --batik-5: #89aaea;
   --batik-6: #b6ccf3;
+  /* Sisi terang dan sisi bayangan untuk efek timbul */
+  --batik-timbul-terang: #ffffff;
+  --batik-timbul-gelap: #9aa3b0;
+  /* Navbar gaya iOS: kaca buram, garis rambut, dan keping untuk item aktif */
+  --nav-bg: rgba(250, 248, 245, 0.8);
+  --nav-line: rgba(23, 20, 15, 0.1);
+  --nav-chip: rgba(23, 20, 15, 0.05);
+  --nav-seg: #ffffff;
 }
 
 .dark {
@@ -47,6 +55,12 @@
   --batik-4: #547ec4;
   --batik-5: #6d97e0;
   --batik-6: #8ab4f8;
+  --batik-timbul-terang: #93aede;
+  --batik-timbul-gelap: #000000;
+  --nav-bg: rgba(16, 15, 14, 0.8);
+  --nav-line: rgba(244, 241, 235, 0.12);
+  --nav-chip: rgba(244, 241, 235, 0.07);
+  --nav-seg: rgba(244, 241, 235, 0.16);
 }
 
 html {
