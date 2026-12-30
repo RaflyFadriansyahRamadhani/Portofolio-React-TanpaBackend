@@ -1,7 +1,14 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import AppNavbar from "./components/Navbar";
 import AppFoother from "./components/Foother";
 import BatikMotif from "./components/BatikMotif";
+import { useLang } from "./i18n/LanguageContext";
 import Home from "./pages/Home";
 import Porto from "./pages/Porto";
 import Contact from "./pages/Contact";
@@ -12,9 +19,71 @@ import Londry from "./pages/portofolio/Londry";
 import Expiry from "./pages/portofolio/Expiry";
 import Novagrade from "./pages/portofolio/Novagrade";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+}
+
+function BackToTopButton() {
+  const { lang } = useLang();
+  const [visible, setVisible] = useState(false);
+  const label = lang === "id" ? "Kembali ke atas" : "Back to top";
+
+  useEffect(() => {
+    const updateVisibility = () => setVisible(window.scrollY > 400);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
+  if (!visible) return null;
+
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label={label}
+      title={label}
+      className="u-focus fixed bottom-[calc(72px_+_env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full border border-line bg-[color:var(--nav-bg)] px-4 py-3 text-sm font-medium text-ink shadow-lg backdrop-blur transition-colors duration-200 ease-out hover:border-accent hover:text-accent sm:bottom-6 sm:right-6"
+    >
+      <svg
+        className="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5" />
+        <path d="m6 11 6-6 6 6" />
+      </svg>
+      <span>{label}</span>
+    </button>
+  );
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="relative flex min-h-screen flex-col">
         <div
           aria-hidden="true"
@@ -54,6 +123,7 @@ function App() {
         </div>
 
         <AppFoother />
+        <BackToTopButton />
 
         {/* Ruang untuk tab bar ponsel supaya isi paling bawah tidak tertutup. */}
         <div
