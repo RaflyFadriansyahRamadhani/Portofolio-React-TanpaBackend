@@ -1,10 +1,13 @@
 import fotodiri from "../assets/fotodiri.jpg";
+import qrPddikti from "../assets/qr-pddikti.svg";
 
 // The hero portrait, set the way an ID card sets a photo: the picture sits in
 // its own frame, the issuer and the holder's details are printed underneath,
-// and a plain machine-readable strip closes the card the way a barcode does on
-// the real thing. On small screens the same card lies on its side.
-const BARS = [2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 1, 2, 1, 2, 1, 1];
+// and a machine-readable corner closes the card. The QR is real: it opens his
+// PDDIKTI record, so the card can be checked instead of just looking official.
+// On small screens the same card lies on its side.
+const PDDIKTI_URL =
+  "https://pddikti.kemdiktisaintek.go.id/detail-mahasiswa/tfvBvh_y85wrSb8-xAHKFcjGIb-6eYxgz-VfT2yXITwQftm67tdwDvuQWdSOGpyOXFhmBA==";
 
 export default function IdCard({ card }) {
   return (
@@ -44,17 +47,24 @@ export default function IdCard({ card }) {
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-2.5">
-        <div className="flex h-4 shrink-0 items-stretch gap-[2px]" aria-hidden="true">
-          {BARS.map((width, index) => (
-            <span
-              key={index}
-              className="bg-ink"
-              style={{ width: `${width}px`, opacity: index % 3 === 0 ? 0.75 : 0.45 }}
-            />
-          ))}
-        </div>
-        <span className="whitespace-nowrap text-[8px] uppercase tracking-[0.16em] text-faint">
+      <div className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-2.5">
+        <a
+          href={PDDIKTI_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={card.qrLabel}
+          className="u-focus flex items-center gap-2 rounded-[3px]"
+        >
+          <img
+            src={qrPddikti}
+            alt=""
+            className="h-12 w-12 shrink-0 rounded-[2px] sm:h-[52px] sm:w-[52px]"
+          />
+          <span className="text-[8px] uppercase leading-tight tracking-[0.16em] text-faint">
+            {card.qrCaption}
+          </span>
+        </a>
+        <span className="whitespace-nowrap pb-0.5 text-[8px] uppercase tracking-[0.16em] text-faint">
           {card.issued}
         </span>
       </div>

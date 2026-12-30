@@ -155,7 +155,7 @@ function Cloud({
 // Semuanya path SVG biasa: tanpa filter, tanpa blend mode, tanpa animasi
 // tambahan. Justru itu yang bikin aman di Safari dan iPhone, karena tidak
 // bergantung pada fitur yang bisa diam-diam tidak jalan di WebKit.
-const GESER_TIMBUL = 2.4;
+const GESER_TIMBUL = 3.8;
 
 function Timbul({ clipId, ...props }) {
   const d = props.d || CLOUD;
@@ -175,7 +175,7 @@ function Timbul({ clipId, ...props }) {
           d={d}
           fill="none"
           stroke="var(--batik-timbul-gelap)"
-          strokeWidth="3.2"
+          strokeWidth="4.6"
           strokeLinejoin="round"
           transform={geser(1, 1)}
         />
@@ -183,7 +183,7 @@ function Timbul({ clipId, ...props }) {
           d={d}
           fill="none"
           stroke="var(--batik-timbul-terang)"
-          strokeWidth="2.2"
+          strokeWidth="3.2"
           strokeLinejoin="round"
           transform={geser(-1, -1)}
         />

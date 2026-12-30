@@ -21,6 +21,11 @@ export const content = {
       designLink: "Lihat desain",
       certificate: "Lihat sertifikat",
       repo: "Repositori GitHub",
+      supervisor: "Pembimbing",
+      defended: "Sidang",
+      libraryRecord: "Catatan perpustakaan",
+      libraryNote:
+        "Badan karyanya hanya bisa dibuka dengan akun Gunadarma. Tautan dan QR di atas menuju catatan perpustakaan, bukan berkas penuhnya.",
     },
     hero: {
       kicker: "Portofolio · 2026",
@@ -32,6 +37,8 @@ export const content = {
     idCard: {
       issuer: "Universitas Gunadarma",
       issued: "Jakarta · 2026",
+      qrCaption: "PDDIKTI",
+      qrLabel: "Pindai untuk membuka catatan PDDIKTI Rafly",
       holder: "Rafly Fadriansyah Ramadhani",
       fields: [
         { label: "Program Studi", value: "Sistem Informasi" },
@@ -49,10 +56,37 @@ export const content = {
       skills: "Keahlian",
       experience: "Pengalaman",
       education: "Pendidikan",
+      publications: "Penulisan",
       organisations: "Organisasi",
       certifications: "Sertifikasi",
       projects: "Projek",
     },
+    publications: [
+      {
+        qr: "skripsi",
+        kind: "Skripsi",
+        year: "2026",
+        title:
+          "Deteksi Masa Kedaluwarsa Produk Pangan Otomatis dengan Menggunakan OCR dan NLP",
+        detail:
+          "Membaca tanggal kedaluwarsa langsung dari foto kemasan: labelnya dideteksi dengan RF-DETR, teksnya dibaca EasyOCR, lalu dirapikan dengan NLP supaya jadi data yang bisa dipantau.",
+        supervisor: "Prihandoko, S.Kom., MIT., Ph.D.",
+        defended: "18 Agustus 2026",
+        href: "https://library.gunadarma.ac.id/repository/deteksi-masa-kedaluwarsa-produk-pangan-otomatis-dengan-menggunakan-ocr-dan-nlp-skripsi",
+      },
+      {
+        qr: "ssm",
+        kind: "Penulisan Ilmiah",
+        year: "2025",
+        title:
+          "Pembuatan User Interface Aplikasi Pembayaran Zakat, Infaq, dan Sedekah dengan Menggunakan Pendekatan Teori Jakob's Law dan Cognitive Load",
+        detail:
+          "Merancang antarmuka aplikasi pembayaran zakat, infaq, dan sedekah dengan pendekatan Jakob's Law dan cognitive load, lalu menguji rancangannya ke pengguna.",
+        supervisor: "Dina Agusten, ST, MMSI.",
+        defended: "12 September 2025",
+        href: "https://library.gunadarma.ac.id/repository/pembuatan-user-interface-aplikasi-pembayaran-zakat-infaq-dan-sedekah-dengan-menggunakan-pendekatan-teori-jakob-s-law-dan-cognitive-load-ssm",
+      },
+    ],
     about:
       "Fresh graduate S.Kom Program Studi Sistem Informasi Universitas Gunadarma dengan IPK 3,73. Pengalaman saya di IT Asset Management PT Bank Sinarmas Tbk dan IT Support Pemerintah Provinsi DKI Jakarta membentuk cara kerja saya: teliti dengan data inventaris, terbiasa menangani masalah hardware dan software pengguna, serta mendokumentasikan setiap pekerjaan sesuai prosedur. Saya juga memegang sertifikasi BNSP Application Development Design, Oracle Database, SQL Server, dan Fundamental DBMS, jadi nyaman bekerja dengan data dan basis data. Saya terbuka pada peran IT Support, Helpdesk, Technical Support, dan IT Asset Management.",
     skills: [
@@ -750,6 +784,11 @@ export const content = {
       designLink: "View design",
       certificate: "View certificate",
       repo: "GitHub repository",
+      supervisor: "Supervisor",
+      defended: "Defended",
+      libraryRecord: "Library record",
+      libraryNote:
+        "The library keeps the full text behind a Gunadarma login. The links and QR codes above open the library record, not the file itself.",
     },
     hero: {
       kicker: "Portfolio · 2026",
@@ -761,6 +800,8 @@ export const content = {
     idCard: {
       issuer: "Gunadarma University",
       issued: "Jakarta · 2026",
+      qrCaption: "PDDIKTI",
+      qrLabel: "Scan to open Rafly's PDDIKTI record",
       holder: "Rafly Fadriansyah Ramadhani",
       fields: [
         { label: "Programme", value: "Information Systems" },
@@ -778,10 +819,37 @@ export const content = {
       skills: "Skills",
       experience: "Experience",
       education: "Education",
+      publications: "Publications",
       organisations: "Organisations",
       certifications: "Certifications",
       projects: "Projects",
     },
+    publications: [
+      {
+        qr: "skripsi",
+        kind: "Undergraduate thesis (skripsi)",
+        year: "2026",
+        title:
+          "Deteksi Masa Kedaluwarsa Produk Pangan Otomatis dengan Menggunakan OCR dan NLP",
+        detail:
+          "Reads expiry dates straight from a photo of the packaging: RF-DETR finds the label, EasyOCR reads the text, and NLP tidies it into data that can be tracked.",
+        supervisor: "Prihandoko, S.Kom., MIT., Ph.D.",
+        defended: "18 August 2026",
+        href: "https://library.gunadarma.ac.id/repository/deteksi-masa-kedaluwarsa-produk-pangan-otomatis-dengan-menggunakan-ocr-dan-nlp-skripsi",
+      },
+      {
+        qr: "ssm",
+        kind: "Course paper (penulisan ilmiah)",
+        year: "2025",
+        title:
+          "Pembuatan User Interface Aplikasi Pembayaran Zakat, Infaq, dan Sedekah dengan Menggunakan Pendekatan Teori Jakob's Law dan Cognitive Load",
+        detail:
+          "An interface design for a zakat, infaq and sedekah payment app, built around Jakob's Law and cognitive load, then tested with users.",
+        supervisor: "Dina Agusten, ST, MMSI.",
+        defended: "12 September 2025",
+        href: "https://library.gunadarma.ac.id/repository/pembuatan-user-interface-aplikasi-pembayaran-zakat-infaq-dan-sedekah-dengan-menggunakan-pendekatan-teori-jakob-s-law-dan-cognitive-load-ssm",
+      },
+    ],
     about:
       "Information Systems graduate from Universitas Gunadarma with a 3.73 GPA. My time in IT asset management at PT Bank Sinarmas Tbk and IT support at the DKI Jakarta provincial government shaped how I work: careful with inventory data, comfortable troubleshooting hardware and software for users, and used to documenting every job to procedure. I also hold BNSP, Oracle Database, SQL Server and Fundamental DBMS certifications, so I am at home with data and databases. I am open to IT support, helpdesk, technical support and IT asset management roles.",
     skills: [

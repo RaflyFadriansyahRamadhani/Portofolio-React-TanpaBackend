@@ -3,6 +3,10 @@ import IdCard from "../components/IdCard";
 import { useLang } from "../i18n/LanguageContext";
 import BatikMotif from "../components/BatikMotif";
 import Reveal from "../components/Reveal";
+import qrSkripsi from "../assets/qr-skripsi.svg";
+import qrSsm from "../assets/qr-ssm.svg";
+
+const PUBLICATION_QR = { skripsi: qrSkripsi, ssm: qrSsm };
 
 const CV_PATH = "/CV Rafly Fadriansyah Ramadhani.pdf";
 
@@ -225,11 +229,62 @@ export default function Home() {
         <EntryList items={t.education} />
       </Section>
 
-      <Section index="05" label={t.sections.organisations}>
+      <Section index="05" label={t.sections.publications}>
+        <div className="space-y-10">
+          {t.publications.map((item) => (
+            <article
+              key={item.href}
+              className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8"
+            >
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs tabular-nums tracking-wide text-faint">
+                  {item.kind} · {item.year}
+                </p>
+                <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-muted">
+                  {item.detail}
+                </p>
+                <p className="mt-3 text-[12px] leading-relaxed text-faint">
+                  {t.ui.supervisor}: {item.supervisor}
+                  <span className="px-1.5" aria-hidden="true">
+                    ·
+                  </span>
+                  {t.ui.defended}: {item.defended}
+                </p>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="u-link mt-3 inline-block text-[13px] font-medium text-accent"
+                >
+                  {t.ui.libraryRecord} ↗
+                </a>
+              </div>
+
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t.ui.libraryRecord}: ${item.title}`}
+                className="u-focus w-16 shrink-0 self-start rounded-md border border-line bg-white p-1.5 sm:w-20 sm:p-2"
+              >
+                <img src={PUBLICATION_QR[item.qr]} alt="" className="block h-full w-full" />
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 max-w-[62ch] text-[12px] leading-relaxed text-faint">
+          {t.ui.libraryNote}
+        </p>
+      </Section>
+
+      <Section index="06" label={t.sections.organisations}>
         <EntryList items={t.organisations} />
       </Section>
 
-      <Section index="06" label={t.sections.certifications}>
+      <Section index="07" label={t.sections.certifications}>
         <ul className="grid gap-x-10 sm:grid-cols-2">
           {t.certifications.map((cert) => (
             <li key={cert.name} className="border-t border-line py-3">
@@ -252,7 +307,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section index="07" label={t.sections.projects}>
+      <Section index="08" label={t.sections.projects}>
         <div className="divide-y divide-line border-y border-line">
           {t.projectList.map((entry, i) => {
             const project = t.projects[entry.key];
