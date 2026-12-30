@@ -68,7 +68,7 @@ export default function AppNavbar() {
         <nav className="mx-auto flex h-16 w-full max-w-[54rem] items-center justify-between gap-2 px-3 sm:px-6">
           <Link
             to="/"
-            className="u-focus group flex shrink-0 items-center gap-2 rounded-full sm:gap-3"
+            className="u-focus group flex min-w-0 items-center gap-2 rounded-full sm:gap-3"
             aria-label={t.ui.mainNav}
           >
             <img
@@ -76,13 +76,13 @@ export default function AppNavbar() {
               alt=""
               className="h-8 w-8 shrink-0 transition-opacity duration-200 ease-out group-hover:opacity-80"
             />
-            <span className="hidden text-[13px] font-medium tracking-tight text-ink sm:inline">
-              Rafly Fadriansyah
+            <span className="min-w-0 truncate text-[12px] font-medium tracking-tight text-ink sm:text-[13px]">
+              Rafly Fadriansyah Ramadhani
             </span>
           </Link>
 
           {/* Layar lebar: semua tujuan ada di bar atas. */}
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="hidden shrink-0 items-center gap-1 sm:flex">
             {links.map(({ to, label }) => (
               <NavLink
                 key={to}
@@ -109,7 +109,7 @@ export default function AppNavbar() {
 
           {/* Ponsel: di bar atas cuma pengaturan, tujuannya pindah ke bawah
               supaya terjangkau ibu jari. */}
-          <div className="flex items-center gap-2 sm:hidden">
+          <div className="flex shrink-0 items-center gap-2 sm:hidden">
             <LangToggle />
             <ThemeToggle />
           </div>
